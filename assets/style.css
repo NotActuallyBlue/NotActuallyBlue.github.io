@@ -370,58 +370,6 @@ header {
 .card-link span.arrow { transition: transform 0.15s ease; }
 .product-card:hover .card-link span.arrow { transform: translateX(3px); }
 
-/* Hardware 3D Render Showcase */
-.hw-hero-shot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-}
-.hw-hero-shot img {
-  width: 100%;
-  max-width: 520px;
-  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.78));
-  transition: transform 0.25s ease;
-}
-.hub-featured:hover .hw-hero-shot img {
-  transform: translateY(-3px) scale(1.015);
-}
-.hw-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.hw-card {
-  border-radius: var(--radius);
-  overflow: hidden;
-  background:
-    radial-gradient(500px 260px at 50% 45%, rgba(99, 132, 255, 0.10), transparent 72%),
-    var(--bg-elev);
-  border: 1px solid var(--border);
-  cursor: zoom-in;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.18s ease, transform 0.18s ease;
-}
-.hw-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-}
-.hw-stage {
-  padding: 28px 24px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 11;
-}
-.hw-stage img {
-  max-height: 100%;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.75));
-}
-
 /* Flow strip (3 steps) */
 .flow-grid {
   display: grid;
@@ -449,29 +397,58 @@ header {
   color: var(--muted);
 }
 
-/* Interactive 4.3" Unit Frame */
+/* Exact-proportion Phantom Hardware Frame (120.3 x 93.15 mm ASA-GF shell, 112.4 x 75.1 mm glass, 95.04 x 53.86 mm IPS) */
 .unit-stage {
-  max-width: 760px;
+  max-width: 680px;
   margin: 0 auto;
 }
 .bezel {
   position: relative;
-  padding: 16px 16px 22px;
-  border-radius: 24px;
-  background: linear-gradient(160deg, #1b1e28 0%, #0d0f15 60%, #141720 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  width: 100%;
+  aspect-ratio: 120.3 / 93.15;
+  padding: 3.3% 3.3% 0;
+  border-radius: 7.8% / 10.1%;
+  display: flex;
+  flex-direction: column;
+  background-color: #171920;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.055) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(255, 255, 255, 0.032) 0.6px, transparent 0.6px),
+    linear-gradient(155deg, #242731 0%, #15171e 48%, #101218 100%);
+  background-size: 7px 7px, 11px 11px, 100% 100%;
+  background-position: 0 0, 3px 5px, 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.13);
   box-shadow:
-    0 28px 70px -20px rgba(0, 0, 0, 0.85),
-    0 0 80px -30px rgba(99, 132, 255, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 30px 76px -18px rgba(0, 0, 0, 0.9),
+    0 0 84px -32px rgba(99, 132, 255, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.65);
+}
+.glass-panel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 112.4 / 75.1;
+  padding: 7.6% 7.7%;
+  border-radius: 3.8% / 5.7%;
+  background:
+    linear-gradient(132deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.012) 34%, transparent 52%),
+    #020305;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 1px 0 rgba(255, 255, 255, 0.08),
+    0 -1px 2px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 .screen-glass {
   position: relative;
-  overflow: hidden;
-  border-radius: 11px;
-  background: #000;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
   aspect-ratio: 800 / 480;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #000;
 }
 .screen-glass img {
   width: 100%;
@@ -479,15 +456,24 @@ header {
   object-fit: cover;
   transition: opacity 0.2s ease;
 }
-.bezel-mark {
-  margin-top: 10px;
-  text-align: center;
-  font-family: "Barlow Semi Condensed", sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.34em;
-  color: rgba(255, 255, 255, 0.24);
-  text-transform: uppercase;
-  user-select: none;
+.bezel-chin {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0.6%;
+}
+.chin-logo {
+  width: 40%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.09)) drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.9));
+}
+.hub-featured .bezel {
+  transition: transform 0.22s ease;
+}
+.hub-featured:hover .bezel {
+  transform: translateY(-2px);
 }
 
 .layout-tabs {
@@ -828,7 +814,6 @@ footer {
   .mobile-nav { display: flex; }
   .hub-featured { grid-template-columns: 1fr; padding: 24px; }
   .hub-grid { grid-template-columns: 1fr; }
-  .hw-grid { grid-template-columns: 1fr; }
   .flow-grid { grid-template-columns: 1fr; }
   .features-grid { grid-template-columns: 1fr; }
   .two-col { grid-template-columns: 1fr; }
@@ -847,7 +832,6 @@ footer {
   .hero-actions .btn,
   .order-actions .btn,
   .hub-actions .btn { width: 100%; }
-  .bezel { padding: 10px 10px 14px; border-radius: 16px; }
   .layout-tab { padding: 7px 12px; font-size: 0.82rem; }
   section { padding: 52px 0; }
   .panel { padding: 20px; }
