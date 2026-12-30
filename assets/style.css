@@ -125,13 +125,16 @@ header {
 /* Mobile sub-nav strip */
 .mobile-nav {
   display: none;
-  gap: 16px;
-  padding: 8px 24px 10px;
+  gap: 12px;
+  padding: 8px 16px 10px;
   border-top: 1px solid var(--border);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--muted);
   overflow-x: auto;
+  scrollbar-width: none;
 }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav a { white-space: nowrap; }
 .mobile-nav a.active { color: var(--text); font-weight: 600; }
 
 /* Buttons & Badges */
@@ -834,8 +837,8 @@ footer {
 }
 
 @media (max-width: 540px) {
-  .wrap { padding: 0 16px; }
-  .mobile-nav { padding: 8px 16px 10px; gap: 14px; }
+  .wrap { padding: 0 18px; }
+  .mobile-nav { padding: 8px 16px 10px; gap: 12px; justify-content: space-between; }
   .brand img { height: 22px; }
   .nav-cta { padding: 7px 12px; font-size: 0.8rem; }
   .hero { padding: 44px 0 36px; }
