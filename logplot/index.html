@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogPlot — Ghostwerks</title>
+  <meta name="description" content="Free, fast Linux desktop log viewer for VW and Audi Simos CSV logs from Simos.app, PhantomLOG, and Simos Tools. Includes road dyno, Analyze, heatmaps, and MCP AI connector.">
+  <meta property="og:title" content="LogPlot — Fast Desktop Car Log Viewer by Ghostwerks">
+  <meta property="og:description" content="Opens Simos.app, PhantomLOG, and Simos Tools CSVs in seconds. Pull detection, flags, Analyze, Compare, road dyno, heatmaps, and MCP.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://notactuallyblue.github.io/img/logplot_main.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-warm">
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks">
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../phantom/">Phantom</a>
+        <a href="../phantomlog/">PhantomLOG</a>
+        <a href="./" class="active">LogPlot</a>
+        <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/NotActuallyBlue/LogPlot/releases/latest" target="_blank" rel="noopener">Download AppImage</a>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="../">Overview</a>
+      <a href="../phantom/">Phantom</a>
+      <a href="../phantomlog/">PhantomLOG</a>
+      <a href="./" class="active">LogPlot</a>
+      <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <img src="../img/logplot_icon.png" alt="LogPlot icon" style="width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 16px;">
+      <div class="eyebrow">
+        <span class="dot warm"></span>
+        <span>Free · Linux x86-64 AppImage · Works with any Simos CSV</span>
+      </div>
+      <h1 class="display">Open big logs in a second. Spot what matters fast.</h1>
+      <p class="hero-sub">
+        <strong>LogPlot</strong> is a fast desktop viewer for VW and Audi Simos data logs from <strong>Simos.app</strong>,
+        <strong>PhantomLOG</strong>, and <strong>Simos Tools</strong>—with automatic pull and flag detection, side-by-side
+        comparison, road dyno, heatmaps, and an optional MCP connector for AI assistants.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-warm" href="https://github.com/NotActuallyBlue/LogPlot/releases/latest" target="_blank" rel="noopener">Download Latest AppImage (Free)</a>
+        <a class="btn btn-ghost" href="https://github.com/NotActuallyBlue/LogPlot" target="_blank" rel="noopener">View Docs on GitHub</a>
+      </div>
+
+      <figure class="media-card" data-zoom="../img/logplot_main.png">
+        <img src="../img/logplot_main.png" alt="LogPlot main window with a pull open in Split view">
+        <figcaption class="media-caption">
+          <span>Split view with automatic pull &amp; knock flag detection — click any flag to zoom right to it</span>
+          <span class="hint">Click to zoom</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label warm">What it does</div>
+          <h2 class="display">Built for reading real street and track logs.</h2>
+          <p>Normalizes imperial and metric CSVs into one set automatically—switch Display ▸ Units anytime without touching your files.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature">
+            <h3>Single, Split, Heatmap &amp; Scatter</h3>
+            <p>Stack everything on one graph, split by channel group, bin values like a map table (e.g. timing by rpm and load), or plot X vs. Y colored by a third channel.</p>
+          </div>
+          <div class="feature">
+            <h3>Analyze every pull side by side</h3>
+            <p>Wheel &amp; crank road dyno, ECU calc power/torque, half-second-averaged peak boost &amp; turbo speed, timing, worst knock, lambda, fuel pressure, IAT rise, and 0–60 / 40–80 / 60–100 times.</p>
+          </div>
+          <div class="feature">
+            <h3>Compare &amp; Align pulls</h3>
+            <p>Overlay a second log faint behind the first, auto-align the strongest pull of each, and see both pulls side by side in Dyno and Analyze.</p>
+          </div>
+          <div class="feature">
+            <h3>Road dyno</h3>
+            <p>Estimates wheel and crank power and torque from vehicle speed (reads close to a load/Mustang dyno). Copy or save the chart with numbers to post.</p>
+          </div>
+          <div class="feature">
+            <h3>Math channels &amp; notes</h3>
+            <p>Build custom formulas like <code>AFR = [Lambda] * 14.7</code> or use presets (Pressure Ratio, IAT Rise). Tag octane, tune revision, and weather without editing your CSVs.</p>
+          </div>
+          <div class="feature">
+            <h3>Optional AI connector (MCP)</h3>
+            <p>Run <code>LogPlot --mcp</code> so Claude Code, Gemini CLI, or other MCP clients can inspect logs and open the exact moment right on your screen.</p>
+          </div>
+        </div>
+
+        <figure class="media-card" data-zoom="../img/logplot_analyze.png">
+          <img src="../img/logplot_analyze.png" alt="LogPlot Analyze table comparing pull metrics">
+          <figcaption class="media-caption">
+            <span>Analyze — every pull side by side with Copy, Save CSV, and Save image</span>
+            <span class="hint">Click to zoom</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label warm">Pulls &amp; flags</div>
+          <h2 class="display">Simple, transparent rules—never a black-box verdict.</h2>
+          <p>Flags point at moments worth reviewing; spans under 0.3 s apart join together so single noisy samples don’t spam the list.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Flag</th>
+                <th>What it catches</th>
+                <th>Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pull</td>
+                <td>Full-throttle run</td>
+                <td>Pedal ≥ 90 % for 1.5 s, or ≥ 75 % for 1 s while climbing 1,000 rpm.</td>
+              </tr>
+              <tr>
+                <td>Launch</td>
+                <td>Standing start</td>
+                <td>Under 3 km/h, pedal ≥ 90 %, over 2,000 rpm, then past 20 km/h within 5 s.</td>
+              </tr>
+              <tr>
+                <td>Knock</td>
+                <td>Timing pulled on a cylinder</td>
+                <td>Any knock retard channel away from zero.</td>
+              </tr>
+              <tr>
+                <td>Lean</td>
+                <td>Leaner than target</td>
+                <td>Lambda &gt; 0.05 over target, over 2,000 rpm, pedal ≥ 50 % (fuel cut &gt; 1.3 ignored).</td>
+              </tr>
+              <tr>
+                <td>Boost under</td>
+                <td>Turbo missing target</td>
+                <td>&gt; 15 kPa under target, pedal ≥ 80 %, over 3,000 rpm (PUT/PUT SP or MAP/MAP SP).</td>
+              </tr>
+              <tr>
+                <td>Fuel pressure</td>
+                <td>Fuel pump falling behind</td>
+                <td>&gt; 10 % under setpoint at ≥ 50 % pedal (DI and PI checked separately).</td>
+              </tr>
+              <tr>
+                <td>Misfire</td>
+                <td>ECU counting misfires</td>
+                <td>Misfire counter incrementing.</td>
+              </tr>
+              <tr>
+                <td>Wheel slip</td>
+                <td>Front tires spinning</td>
+                <td>Fronts &gt; 8 % faster than rears, over 15 km/h, pedal ≥ 50 %.</td>
+              </tr>
+              <tr>
+                <td>Rich target</td>
+                <td>Very rich lambda target</td>
+                <td>Lambda target &lt; 0.78 under load (often component/heat protection).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="two-col">
+          <div class="panel">
+            <h3 class="display">Install (Linux x86-64)</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;">
+              Ubuntu 22.04, Mint 21, or newer. Download <code>LogPlot-x86_64.AppImage</code> from
+              <a class="link" href="https://github.com/NotActuallyBlue/LogPlot/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>:
+            </p>
+            <pre>chmod +x LogPlot-x86_64.AppImage
+./LogPlot-x86_64.AppImage</pre>
+            <p style="color: var(--dim); font-size: 0.85rem; margin-top: 12px;">
+              Or pass a CSV path directly. Windows and macOS are not supported yet.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3 class="display">AI connector (optional MCP)</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;">
+              Runs an MCP server over stdio with <code>show_in_viewer</code> so an AI assistant can highlight the exact pull and channels on your screen:
+            </p>
+            <pre>claude mcp add logplot -- \
+  /path/to/LogPlot-x86_64.AppImage --mcp</pre>
+            <p style="color: var(--dim); font-size: 0.85rem; margin-top: 12px;">
+              Set <code>LOGPLOT_DIR</code> to point at your logs folder. Full Gemini CLI snippet in the
+              <a class="link" href="https://github.com/NotActuallyBlue/LogPlot" target="_blank" rel="noopener">LogPlot README</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks" style="height: 24px;">
+        <div class="foot-links">
+          <a href="../">Overview</a>
+          <a href="../phantom/">Phantom</a>
+          <a href="../phantomlog/">PhantomLOG</a>
+          <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+          <a href="https://github.com/NotActuallyBlue/LogPlot" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/NotActuallyBlue/LogPlot/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener">Third-Party Licenses</a>
+        </div>
+      </div>
+      <div class="legal">
+        <p>
+          Volkswagen, Audi, Golf, GTI, and other names used here belong to their owners. LogPlot isn’t affiliated with or endorsed by them.
+        </p>
+        <p>
+          Simos.app and Simos Tools are separate products by their own developers. LogPlot reads their log files; it is not made,
+          sponsored, endorsed, or supported by their developers.
+        </p>
+        <p>Never use LogPlot while driving. LogPlot is free to use; all rights reserved. Built by Ghostwerks.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

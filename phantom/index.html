@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phantom — Ghostwerks</title>
+  <meta name="description" content="A 4.3-inch OBD touchscreen and free Android logging app for VW and Audi Simos cars. Built by hand by Ghostwerks.">
+  <meta property="og:title" content="Phantom — Your car. Your gauges. Your numbers.">
+  <meta property="og:description" content="A 4.3-inch OBD touchscreen and free Android logging app for VW and Audi Simos cars. Hand-built by Ghostwerks.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://notactuallyblue.github.io/img/cluster.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks">
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="./" class="active">Phantom</a>
+        <a href="../phantomlog/">PhantomLOG</a>
+        <a href="../logplot/">LogPlot</a>
+        <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <a class="nav-cta" href="#order">Order · $159</a>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="../">Overview</a>
+      <a href="./" class="active">Phantom</a>
+      <a href="../phantomlog/">PhantomLOG</a>
+      <a href="../logplot/">LogPlot</a>
+      <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>Small-batch first run · VW &amp; Audi Simos</span>
+      </div>
+      <h1 class="display">Your car. Your gauges. Your numbers.</h1>
+      <p class="hero-sub">
+        <strong>Phantom</strong> is a 4.3-inch touchscreen with one cable to your OBD port and a free Android app.
+        Plug it in and it finds your ECU and DSG by itself. Go make a pull, see the numbers, then go beat them.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#order">Order Phantom — $159 Early Adopter</a>
+        <a class="btn btn-ghost" href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Ask a question in Discord</a>
+      </div>
+
+      <div class="unit-stage">
+        <div class="bezel">
+          <div class="screen-glass">
+            <img id="hero-screen" src="../img/cluster.png" alt="Phantom Cluster layout showing boost dial, oil temp, and ignition">
+          </div>
+          <div class="bezel-mark">PHANTOM</div>
+        </div>
+
+        <div class="layout-tabs" role="tablist" aria-label="Gauge layouts">
+          <button class="layout-tab" role="tab" aria-selected="true"
+                  data-src="../img/cluster.png"
+                  data-caption="Cluster — center dial with two half-dials and a 3-value bottom row.">Cluster</button>
+          <button class="layout-tab" role="tab" aria-selected="false"
+                  data-src="../img/focus.png"
+                  data-caption="Focus — one oversized number with three supporting gauges beside it.">Focus</button>
+          <button class="layout-tab" role="tab" aria-selected="false"
+                  data-src="../img/quad.png"
+                  data-caption="Quad — four large readings with live bars and min/max hold.">Quad</button>
+          <button class="layout-tab" role="tab" aria-selected="false"
+                  data-src="../img/six.png"
+                  data-caption="Grid — six readings at a glance. Swipe sideways on the screen to switch.">Grid</button>
+        </div>
+        <p id="layout-caption" class="layout-caption">Cluster — center dial with two half-dials and a 3-value bottom row.</p>
+      </div>
+
+      <div class="maker-strip" style="max-width: 760px;">
+        <p>“I built the first one for my own GTI, exactly how I wanted it, and I’m still fine-tuning it. Now make yours.”</p>
+        <span class="sig">Ghostwerks · Hand-built in the US</span>
+      </div>
+    </div>
+
+    <section id="make-it-yours">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Make it yours</div>
+          <h2 class="display">Match your interior, not a generic gauge pod.</h2>
+          <p>
+            Six night themes, five day themes, and automatic day/night switching—or build your own in
+            <a class="link" href="../phantomlog/">PhantomLOG</a> with your colors and your own photo behind the gauges.
+          </p>
+        </div>
+
+        <div class="stack-gap">
+          <figure class="media-card" data-zoom="../img/themes.png">
+            <img src="../img/themes.png" alt="The eleven built-in day and night themes" loading="lazy">
+            <figcaption class="media-caption">
+              <span>11 built-in themes — 6 night, 5 day, plus custom color &amp; photo themes in PhantomLOG.</span>
+              <span class="hint">Click to zoom</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card" data-zoom="../img/styles.png">
+            <img src="../img/styles.png" alt="Needle styles, dial scales, number fonts, and card borders" loading="lazy">
+            <figcaption class="media-caption">
+              <span>Mix needles (Classic, Slim, Bold, Tip), scales (Dashes, Line, Dots, Fill), fonts, and cards.</span>
+              <span class="hint">Click to zoom</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="on-the-road">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">On the road</div>
+          <h2 class="display">Built for glances, pulls, and staying out of your way.</h2>
+          <p>No menus to dig through while driving. Color only shows up when something actually needs your attention.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature">
+            <h3>Finds your ECU &amp; DSG automatically</h3>
+            <p>Stock or tuned, it identifies your ECU and DSG and picks the right PID list by itself—HSL when your tune has it, Mode 22 otherwise.</p>
+          </div>
+          <div class="feature">
+            <h3>Warns before you have to look</h3>
+            <p>Set your own limits on screen. Knock, coolant, and oil warn in a top bar even when those gauges aren’t on the current page.</p>
+          </div>
+          <div class="feature">
+            <h3>Made for pulls</h3>
+            <p>Shift lights, a boost target mark, a lower redline while oil is cold, and a 4-number pull card after recording: whp, peak boost, knock, and IAT rise.</p>
+          </div>
+          <div class="feature">
+            <h3>Stays out of your way</h3>
+            <p>Touch locks while moving (except Record and Stop). Ghost mode keeps the screen dark until a warning, high rpm, or a tap wakes it.</p>
+          </div>
+          <div class="feature">
+            <h3>Flash with it plugged in</h3>
+            <p>Works with Simos.app for logging and flashing, and switches to a live flash-progress screen while your tune writes.</p>
+          </div>
+          <div class="feature">
+            <h3>One tap to log</h3>
+            <p>Start and stop <a class="link" href="../phantomlog/">PhantomLOG</a> right from the glass, and see a summary of the drive’s peaks when you shut the car off.</p>
+          </div>
+        </div>
+
+        <figure class="media-card" data-zoom="../img/screens.png">
+          <img src="../img/screens.png" alt="Pull summary card, drive peaks when car is off, and live flashing screen" loading="lazy">
+          <figcaption class="media-caption">
+            <span>Pull readout after a log · Drive peaks on shutdown · Live Simos.app flash status</span>
+            <span class="hint">Click to zoom</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="details">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">Details</div>
+          <h2 class="display">Compatibility, setup, and the honest fine print.</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3 class="display">What you need</h3>
+            <ul class="clean-list">
+              <li><strong>Simos 18 cars (full HSL &amp; Mode 22):</strong> Mk7 &amp; Mk7.5 GTI, Golf R, GLI, Audi A3 &amp; S3, and Simos 18.1 / 18.6 / 18.10 relatives.</li>
+              <li><strong>Mk8 / Simos 19:</strong> Reads over Mode 22. Other cars may show basic OBD2 readings only.</li>
+              <li><strong>Phone:</strong> Android 8 or newer (64-bit) for <a class="link" href="../phantomlog/">PhantomLOG</a>. No iPhone app yet.</li>
+              <li><strong>Mount:</strong> Bring your own mount—the back uses a standard MagSafe-style magnetic ring, so any MagSafe car mount works. <a class="link" href="https://www.amazon.com/dp/B0GHY6D5B2" target="_blank" rel="noopener">Here’s the simple one I use</a> (not affiliated).</li>
+            </ul>
+
+            <h3 class="display" style="margin-top: 28px;">Good to know</h3>
+            <ul class="clean-list">
+              <li><strong>Flashing:</strong> Keep a battery charger on the car, ignition ON (engine OFF), and leave the unit alone until done. Flashing is at your own risk.</li>
+              <li><strong>One app at a time:</strong> Close PhantomLOG before connecting Simos.app.</li>
+              <li><strong>Bluetooth:</strong> No password; accepts new connections briefly after startup or a screen tap.</li>
+              <li><strong>Sleep:</strong> Goes to sleep a few minutes after the car shuts off.</li>
+              <li><strong>Safety:</strong> Set up while parked, mount clear of airbags/view/pedals, and always trust your car’s factory warning lights first.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h3 class="display">Setup in 4 steps</h3>
+            <ol class="steps-list">
+              <li><span>Plug the cable into your OBD port under the dash to the left of the steering column.</span></li>
+              <li><span>Mount the screen where it doesn’t block your view or an airbag (keep it off the A-pillar airbag) and tuck the cable clear of the pedals.</span></li>
+              <li><span>Turn the ignition on. The first time, give it a moment to identify your ECU and DSG.</span></li>
+              <li><span>Open PhantomLOG on your Android phone and connect. If the unit isn’t accepting connections, tap the screen.</span></li>
+            </ol>
+
+            <h3 class="display" style="margin-top: 28px;">Care &amp; warranty</h3>
+            <ul class="clean-list">
+              <li><strong>Don’t open or rewire it:</strong> Electrical damage from rewiring isn’t covered.</li>
+              <li><strong>If anything goes wrong:</strong> No returns, but open a support ticket in Discord and I’ll repair or replace your unit.</li>
+              <li><strong>Emissions:</strong> Modifying emissions equipment or software can be illegal for road use where you live. You are responsible for following local law.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="order">
+      <div class="wrap">
+        <div class="order-box">
+          <div>
+            <div class="section-label">Small-batch production</div>
+            <h2 class="display" style="font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.05;">Order Phantom</h2>
+            <div class="price-row">
+              <span class="price-now mono">$159</span>
+              <span class="pill pill-accent">Early Adopter · Limited Run</span>
+            </div>
+            <p class="price-reg">Standard price <s>$229</s> · Free shipping to the continental US &amp; Canada</p>
+
+            <ul class="order-facts">
+              <li><span class="k">In the box:</span> Phantom unit with its OBD cable attached</li>
+              <li><span class="k">Mount:</span> Bring your own (MagSafe-style ring on back — <a class="link" href="https://www.amazon.com/dp/B0GHY6D5B2" target="_blank" rel="noopener">here’s the one I use</a>, not affiliated)</li>
+              <li><span class="k">Software:</span> <a class="link" href="../phantomlog/">PhantomLOG</a> (Android) included free</li>
+              <li><span class="k">Turnaround:</span> ~2–3 business days for parts, ~1 day assembly, ~1 week US shipping</li>
+            </ul>
+
+            <div class="order-actions">
+              <a class="btn btn-primary" href="https://www.paypal.com/ncp/payment/AEESVPQFDWGJN" target="_blank" rel="noopener">Buy Early Adopter — $159 (PayPal)</a>
+              <a class="btn btn-ghost" href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Join Ghostwerks Discord</a>
+            </div>
+          </div>
+
+          <div class="order-side">
+            <h4>How ordering works</h4>
+            <p>
+              Every unit is assembled, wired, and serialized by hand. Check out directly through <strong>PayPal</strong>
+              (no Discord account needed—PayPal collects your shipping address and emails your receipt and tracking), or
+              open a private ticket in the <strong>Ghostwerks Discord</strong> if you have questions first.
+            </p>
+            <p>
+              Early Adopter pricing ($159) is for a limited first run; standard price is $229 once those slots fill.
+              Ghostwerks will <strong>never</strong> DM you first asking for payment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks" style="height: 24px;">
+        <div class="foot-links">
+          <a href="../">Overview</a>
+          <a href="../phantomlog/">PhantomLOG</a>
+          <a href="../logplot/">LogPlot</a>
+          <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+          <a href="https://github.com/NotActuallyBlue/Phantom" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/NotActuallyBlue/Phantom/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener">Third-Party Licenses</a>
+        </div>
+      </div>
+      <div class="legal">
+        <p>
+          Volkswagen, Audi, Golf, GTI, Android, Bluetooth, MagSafe, and other names used here belong to their owners.
+          Phantom isn’t affiliated with or endorsed by them.
+        </p>
+        <p>
+          Simos.app is a separate product by its own developer; Phantom works alongside it and is not made, sponsored,
+          endorsed, or supported by that developer.
+        </p>
+        <p>Phantom and PhantomLOG are all rights reserved. Built by Ghostwerks.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>
