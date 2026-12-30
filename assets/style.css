@@ -367,6 +367,58 @@ header {
 .card-link span.arrow { transition: transform 0.15s ease; }
 .product-card:hover .card-link span.arrow { transform: translateX(3px); }
 
+/* Hardware 3D Render Showcase */
+.hw-hero-shot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.hw-hero-shot img {
+  width: 100%;
+  max-width: 520px;
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.78));
+  transition: transform 0.25s ease;
+}
+.hub-featured:hover .hw-hero-shot img {
+  transform: translateY(-3px) scale(1.015);
+}
+.hw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.hw-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(500px 260px at 50% 45%, rgba(99, 132, 255, 0.10), transparent 72%),
+    var(--bg-elev);
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.hw-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.hw-stage {
+  padding: 28px 24px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 11;
+}
+.hw-stage img {
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.75));
+}
+
 /* Flow strip (3 steps) */
 .flow-grid {
   display: grid;
@@ -773,9 +825,29 @@ footer {
   .mobile-nav { display: flex; }
   .hub-featured { grid-template-columns: 1fr; padding: 24px; }
   .hub-grid { grid-template-columns: 1fr; }
+  .hw-grid { grid-template-columns: 1fr; }
   .flow-grid { grid-template-columns: 1fr; }
   .features-grid { grid-template-columns: 1fr; }
   .two-col { grid-template-columns: 1fr; }
   .order-box { grid-template-columns: 1fr; padding: 24px; }
   .maker-strip { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 540px) {
+  .wrap { padding: 0 16px; }
+  .mobile-nav { padding: 8px 16px 10px; gap: 14px; }
+  .brand img { height: 22px; }
+  .nav-cta { padding: 7px 12px; font-size: 0.8rem; }
+  .hero { padding: 44px 0 36px; }
+  .hero-sub { font-size: 0.98rem; }
+  .hero-actions { gap: 10px; margin-bottom: 28px; }
+  .hero-actions .btn,
+  .order-actions .btn,
+  .hub-actions .btn { width: 100%; }
+  .bezel { padding: 10px 10px 14px; border-radius: 16px; }
+  .layout-tab { padding: 7px 12px; font-size: 0.82rem; }
+  section { padding: 52px 0; }
+  .panel { padding: 20px; }
+  .product-card-body { padding: 20px; }
+  .media-caption { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
