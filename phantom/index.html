@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=6">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
 </head>
 <body>
   <header>
@@ -132,77 +132,86 @@
           <div class="section-label">Make it yours</div>
           <h2 class="display">Match your interior, not a generic gauge pod.</h2>
           <p>
-            Seven night themes—led by the signature Ghostwerks palette—five day themes, and automatic day/night switching, or build your own in
-            <a class="link" href="../phantomlog/">PhantomLOG</a> with your colors and your own photo behind the gauges.
+            Twelve built-in themes—seven night led by the signature Ghostwerks palette, five day with automatic switching—mixed freely with
+            four layouts, four needle styles, four dial scales, seven number fonts, and open, lined, or card grounds. Or build your own custom
+            color and photo theme in <a class="link" href="../phantomlog/">PhantomLOG</a>.
           </p>
         </div>
 
-        <div class="stack-gap">
-          <!-- Interactive 12-Theme Slideshow -->
-          <div class="showcase-card" data-showcase data-interval="3400">
-            <div class="stage-frame is-zoomable" data-stage>
-              <img class="slide-layer is-active" src="../img/themes/ghostwerks.webp" alt="Ghostwerks theme on Phantom">
-              <img class="slide-layer" src="../img/themes/pure-dark.webp" alt="Pure Dark theme on Phantom">
-              <span class="stage-badge"><span class="stage-badge-dot" data-stage-dot style="background:#CF8A5C"></span><span data-stage-badge>Night · Default</span></span>
-              <div class="stage-controls">
-                <button class="stage-btn" type="button" data-prev aria-label="Previous theme">‹</button>
-                <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
-                <button class="stage-btn" type="button" data-next aria-label="Next theme">›</button>
-              </div>
-              <div class="stage-progress"><div class="stage-progress-bar"></div></div>
+        <!-- Unified 12-Theme × Style Slideshow inside Phantom Virtual Unit -->
+        <div class="showcase-card" data-showcase data-interval="3600">
+          <div class="unit-showcase-stage">
+            <span class="stage-badge"><span class="stage-badge-dot" data-stage-dot style="background:#CF8A5C"></span><span data-stage-badge>Night · Cluster</span></span>
+            <div class="stage-controls">
+              <button class="stage-btn" type="button" data-prev aria-label="Previous theme">‹</button>
+              <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
+              <button class="stage-btn" type="button" data-next aria-label="Next theme">›</button>
             </div>
-            <div class="stage-footer">
-              <div class="stage-meta">
-                <div>
-                  <div class="stage-title" data-stage-title>Ghostwerks</div>
-                  <div class="stage-caption" data-stage-caption>Official Ghostwerks Dusk palette — true black, crisp white readings, steel-blue labels, and copper needles.</div>
+            <div class="unit-wrap">
+              <div class="bezel">
+                <div class="glass-panel">
+                  <div class="screen-glass is-zoomable" data-stage>
+                    <img class="slide-layer is-active" src="../img/themes/ghostwerks.webp?v=2" alt="Ghostwerks theme in Cluster layout">
+                    <img class="slide-layer" src="../img/themes/pure-dark.webp?v=2" alt="Pure Dark theme in Grid Cards layout">
+                  </div>
                 </div>
-                <span class="stage-counter" data-stage-counter>1 / 12</span>
-              </div>
-              <div class="theme-pills" role="tablist" aria-label="Built-in themes">
-                <button class="theme-pill" type="button" role="tab" aria-selected="true" data-slide data-src="../img/themes/ghostwerks.webp" data-title="Ghostwerks" data-badge="Night · Default" data-dot="#CF8A5C" data-caption="Official Ghostwerks Dusk palette — true black, crisp white readings, steel-blue labels, and copper needles."><span class="pill-swatch" style="background:#000;--sw-accent:#CF8A5C"></span>Ghostwerks</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pure-dark.webp" data-title="Pure Dark" data-badge="Night" data-dot="#E4E8F0" data-caption="Pure monochrome white on true black with silver-white scales and zero color noise."><span class="pill-swatch" style="background:#000;--sw-accent:#E4E8F0"></span>Pure Dark</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/indigo.webp" data-title="Indigo" data-badge="Night" data-dot="#4565F8" data-caption="Classic late-90s VW blue cluster glow tuned for glossy glass on true black."><span class="pill-swatch" style="background:#000;--sw-accent:#4565F8"></span>Indigo</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/magma.webp" data-title="Magma" data-badge="Night" data-dot="#FF5232" data-caption="Ember orange-red readings on true black with high-contrast white warnings."><span class="pill-swatch" style="background:#000;--sw-accent:#FF5232"></span>Magma</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/amber.webp" data-title="Aviation Amber" data-badge="Night" data-dot="#FFB000" data-caption="Cockpit-inspired amber night lighting built to preserve dark adaptation."><span class="pill-swatch" style="background:#000;--sw-accent:#FFB000"></span>Amber</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/phosphor.webp" data-title="Phosphor" data-badge="Night" data-dot="#3DDC84" data-caption="Instrument phosphor green on true black — pairs cleanly with Digital numbers."><span class="pill-swatch" style="background:#000;--sw-accent:#3DDC84"></span>Phosphor</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pastel-night.webp" data-title="Pastel Night" data-badge="Night" data-dot="#CBA6F7" data-caption="Soft lilac and periwinkle readings on true black for a calmer cabin glow."><span class="pill-swatch" style="background:#000;--sw-accent:#CBA6F7"></span>Pastel Night</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/daybreak.webp" data-title="Daybreak" data-badge="Day" data-dot="#E85A34" data-caption="Cool sky-blue ground with deep ink-navy numbers and sunrise coral accents."><span class="pill-swatch" style="background:#DDE9F5;--sw-accent:#E85A34"></span>Daybreak</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/high-noon.webp" data-title="High Noon" data-badge="Day · Default" data-dot="#0055FF" data-caption="Pure white ground, jet-black numbers, and electric cobalt accents for maximum sun readability."><span class="pill-swatch" style="background:#FFFFFF;--sw-accent:#0055FF"></span>High Noon</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/track-day.webp" data-title="Track Day" data-badge="Day" data-dot="#D81624" data-caption="Motorsport white dial face with black readings and GTI racing-red needles."><span class="pill-swatch" style="background:#FAFAFA;--sw-accent:#D81624"></span>Track Day</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/golden-hour.webp" data-title="Golden Hour" data-badge="Day" data-dot="#CC5500" data-caption="Warm sunlit sand ground with espresso numbers and burnt copper needles."><span class="pill-swatch" style="background:#F4DCBD;--sw-accent:#CC5500"></span>Golden Hour</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pastel-day.webp" data-title="Pastel Day" data-badge="Day" data-dot="#6824D6" data-caption="Bright snow-lavender ground with crisp royal-violet readings and periwinkle bars."><span class="pill-swatch" style="background:#EAE4F7;--sw-accent:#6824D6"></span>Pastel Day</button>
+                <div class="bezel-chin">
+                  <svg class="chin-logo" viewBox="0 0 48.04 4.76" aria-label="PHANTOM" role="img">
+                    <defs>
+                      <mask id="phantom-chin-themes">
+                        <rect width="48.04" height="4.76" fill="#000"/>
+                        <g fill="#fff">
+                          <path d="M0.00,4.76 L1.23,4.76 L2.52,0.00 L1.28,0.00 Z"/>
+                          <path d="M0.30,3.63 L1.28,0.00 L4.87,0.00 L5.52,0.90 L5.02,2.74 L3.89,3.63 Z"/>
+                          <path d="M6.44,4.76 L7.67,4.76 L8.96,0.00 L7.72,0.00 Z"/>
+                          <path d="M9.96,4.76 L11.20,4.76 L12.48,0.00 L11.25,0.00 Z"/>
+                          <path d="M6.92,2.97 L11.68,2.97 L12.00,1.79 L7.24,1.79 Z"/>
+                          <path d="M13.16,4.76 L14.72,4.76 L16.27,2.58 L16.63,4.76 L18.20,4.76 L17.80,0.00 L16.12,0.00 Z"/>
+                          <path d="M20.16,4.76 L21.39,4.76 L22.68,0.00 L21.44,0.00 Z"/>
+                          <path d="M23.96,4.76 L25.20,4.76 L26.48,0.00 L25.25,0.00 Z"/>
+                          <path d="M21.44,0.00 L23.24,0.00 L25.20,4.76 L23.40,4.76 Z"/>
+                          <path d="M28.11,1.23 L32.59,1.23 L32.92,0.00 L28.44,0.00 Z"/>
+                          <path d="M28.78,4.76 L30.01,4.76 L31.30,0.00 L30.07,0.00 Z"/>
+                          <path d="M34.72,4.76 L37.52,4.76 L38.94,3.64 L39.62,1.12 L38.80,0.00 L36.00,0.00 L34.58,1.12 L33.90,3.64 Z"/>
+                          <path d="M40.60,4.76 L41.83,4.76 L43.12,0.00 L41.88,0.00 Z"/>
+                          <path d="M45.52,4.76 L46.76,4.76 L48.04,0.00 L46.81,0.00 Z"/>
+                          <path d="M41.88,0.00 L43.34,0.00 L44.74,3.53 L43.28,3.53 Z"/>
+                          <path d="M48.04,0.00 L46.59,0.00 L43.28,3.53 L44.74,3.53 Z"/>
+                        </g>
+                        <g fill="#000">
+                          <path d="M1.81,2.63 L2.25,1.00 L3.92,1.00 L4.30,1.53 L4.08,2.36 L3.74,2.63 Z"/>
+                          <path d="M35.72,3.53 L37.18,3.53 L37.89,2.97 L38.20,1.79 L37.80,1.23 L36.34,1.23 L35.63,1.79 L35.32,2.97 Z"/>
+                        </g>
+                      </mask>
+                    </defs>
+                    <rect width="48.04" height="4.76" fill="#0d0f14" mask="url(#phantom-chin-themes)"/>
+                  </svg>
+                </div>
               </div>
             </div>
+            <div class="stage-progress"><div class="stage-progress-bar"></div></div>
           </div>
-
-          <!-- Interactive Dial & Layout Styles Slideshow -->
-          <div class="showcase-card" data-showcase data-interval="3800">
-            <div class="stage-frame is-zoomable" data-stage>
-              <img class="slide-layer is-active" src="../img/styles/magma-bold.webp" alt="Magma theme with Bold needle and Line scale">
-              <img class="slide-layer" src="../img/styles/phosphor-fill.webp" alt="Phosphor theme with Tip needle, Fill scale, and Digital font">
-              <span class="stage-badge"><span class="stage-badge-dot" data-stage-dot style="background:#FF5232"></span><span data-stage-badge>Style</span></span>
-              <div class="stage-controls">
-                <button class="stage-btn" type="button" data-prev aria-label="Previous style">‹</button>
-                <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
-                <button class="stage-btn" type="button" data-next aria-label="Next style">›</button>
+          <div class="stage-footer">
+            <div class="stage-meta">
+              <div>
+                <div class="stage-title" data-stage-title>Ghostwerks · Cluster</div>
+                <div class="stage-caption" data-stage-caption>Official Dusk palette — Classic needles, Dashes scale, Clean numbers, and Dusk copper accents on true black.</div>
               </div>
-              <div class="stage-progress"><div class="stage-progress-bar"></div></div>
+              <span class="stage-counter" data-stage-counter>1 / 12</span>
             </div>
-            <div class="stage-footer">
-              <div class="stage-meta">
-                <div>
-                  <div class="stage-title" data-stage-title>Bold Needle · Line Scale</div>
-                  <div class="stage-caption" data-stage-caption>Mix needles (Classic, Slim, Bold, Tip), scales (Dashes, Line, Dots, Fill), 7 number fonts, and open or card layouts.</div>
-                </div>
-                <span class="stage-counter" data-stage-counter>1 / 4</span>
-              </div>
-              <div class="theme-pills" role="tablist" aria-label="Dial and layout styles">
-                <button class="theme-pill" type="button" role="tab" aria-selected="true" data-slide data-src="../img/styles/magma-bold.webp" data-title="Bold Needle · Line Scale" data-badge="Cluster" data-dot="#FF5232" data-caption="Magma theme with Bold tapered needles and a clean solid Line scale."><span class="pill-swatch" style="background:#000;--sw-accent:#FF5232"></span>Magma · Bold</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/styles/phosphor-fill.webp" data-title="Tip Needle · Fill Scale · Digital" data-badge="Cluster" data-dot="#3DDC84" data-caption="Phosphor green with swept Fill arcs, minimal Tip indicator, and Digital numbers."><span class="pill-swatch" style="background:#000;--sw-accent:#3DDC84"></span>Phosphor · Fill</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/styles/amber-dots.webp" data-title="Classic Needle · Dots Scale" data-badge="Cluster" data-dot="#FFB000" data-caption="Aviation Amber with Classic needles and minimalist dotted tick marks."><span class="pill-swatch" style="background:#000;--sw-accent:#FFB000"></span>Amber · Dots</button>
-                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/styles/pure-dark-cards.webp" data-title="Six-Gauge Grid · Soft Cards" data-badge="Grid" data-dot="#E4E8F0" data-caption="Pure Dark in 6-gauge Grid layout with subtle framed cards and thin borders."><span class="pill-swatch" style="background:#16161A;--sw-accent:#E4E8F0"></span>Pure Dark · Cards</button>
-              </div>
+            <div class="theme-pills" role="tablist" aria-label="Built-in themes and layouts">
+              <button class="theme-pill" type="button" role="tab" aria-selected="true" data-slide data-src="../img/themes/ghostwerks.webp?v=2" data-title="Ghostwerks · Cluster" data-badge="Night · Cluster" data-dot="#CF8A5C" data-caption="Official Dusk palette — Classic needles, Dashes scale, Clean numbers, and Dusk copper accents on true black."><span class="pill-swatch" style="background:#000;--sw-accent:#CF8A5C"></span>Ghostwerks</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pure-dark.webp?v=2" data-title="Pure Dark · 6-Gauge Cards" data-badge="Night · Grid" data-dot="#E4E8F0" data-caption="Pure monochrome on true black — 6-gauge Grid layout with soft framed cards, thin borders, and Clean numbers."><span class="pill-swatch" style="background:#000;--sw-accent:#E4E8F0"></span>Pure Dark</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/indigo.webp?v=2" data-title="Indigo · Glowing Cluster" data-badge="Night · Cluster" data-dot="#4565F8" data-caption="Classic late-90s VW blue glow — Slim needles, solid Line scale, Italic numbers, and number glow on true black."><span class="pill-swatch" style="background:#000;--sw-accent:#4565F8"></span>Indigo</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/magma.webp?v=2" data-title="Magma · Bold Cluster" data-badge="Night · Cluster" data-dot="#FF5232" data-caption="Ember orange-red on true black — Bold tapered needles, solid Line scale, and Technical numbers."><span class="pill-swatch" style="background:#000;--sw-accent:#FF5232"></span>Magma</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/amber.webp?v=2" data-title="Aviation Amber · Dots Cluster" data-badge="Night · Cluster" data-dot="#FFB000" data-caption="Cockpit night amber — Classic needles, dotted scale marks, and Condensed numbers for dark adaptation."><span class="pill-swatch" style="background:#000;--sw-accent:#FFB000"></span>Amber</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/phosphor.webp?v=2" data-title="Phosphor · Fill Cluster" data-badge="Night · Cluster" data-dot="#3DDC84" data-caption="Instrument phosphor green — swept Fill arcs, minimal Tip indicator, and retro Digital numbers."><span class="pill-swatch" style="background:#000;--sw-accent:#3DDC84"></span>Phosphor</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pastel-night.webp?v=2" data-title="Pastel Night · Focus" data-badge="Night · Focus" data-dot="#CBA6F7" data-caption="Soft lilac &amp; periwinkle on true black — oversized Focus hero layout, Open ground, and Rounded numbers."><span class="pill-swatch" style="background:#000;--sw-accent:#CBA6F7"></span>Pastel Night</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/daybreak.webp?v=2" data-title="Daybreak · Lined Quad" data-badge="Day · Quad" data-dot="#E85A34" data-caption="Cool morning sky with coral bars — 4-gauge Quad layout, crisp hairline dividers, and Wide numbers."><span class="pill-swatch" style="background:#DDE9F5;--sw-accent:#E85A34"></span>Daybreak</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/high-noon.webp?v=2" data-title="High Noon · Cluster" data-badge="Day · Cluster" data-dot="#0055FF" data-caption="Pure white ground &amp; cobalt needles — Classic needles, Dashes scale, and Clean numbers for direct sunlight."><span class="pill-swatch" style="background:#FFFFFF;--sw-accent:#0055FF"></span>High Noon</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/track-day.webp?v=2" data-title="Track Day · Motorsport Cluster" data-badge="Day · Cluster" data-dot="#D81624" data-caption="Motorsport white &amp; GTI racing red — Bold needles, Dashes scale, and Italic numbers."><span class="pill-swatch" style="background:#FAFAFA;--sw-accent:#D81624"></span>Track Day</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/golden-hour.webp?v=2" data-title="Golden Hour · Focus Cards" data-badge="Day · Focus" data-dot="#CC5500" data-caption="Warm sunlit sand &amp; burnt copper — Focus layout with subtle cream cards, thin borders, and Clean numbers."><span class="pill-swatch" style="background:#F4DCBD;--sw-accent:#CC5500"></span>Golden Hour</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pastel-day.webp?v=2" data-title="Pastel Day · Open Grid" data-badge="Day · Grid" data-dot="#6824D6" data-caption="Snow-lavender &amp; royal violet — 6-gauge Grid layout, Open ground, and Rounded numbers."><span class="pill-swatch" style="background:#EAE4F7;--sw-accent:#6824D6"></span>Pastel Day</button>
             </div>
           </div>
         </div>
@@ -245,14 +254,54 @@
         </div>
 
         <div class="showcase-card" data-showcase data-interval="4000">
-          <div class="stage-frame is-zoomable" data-stage>
-            <img class="slide-layer is-active" src="../img/screens/pull-card.webp" alt="Post-pull summary card showing road-dyno whp, peak boost, knock, and IAT">
-            <img class="slide-layer" src="../img/screens/drive-summary.webp" alt="Drive peaks summary screen shown when the car is turned off">
+          <div class="unit-showcase-stage">
             <span class="stage-badge"><span class="stage-badge-dot" data-stage-dot style="background:#CF8A5C"></span><span data-stage-badge>After a pull</span></span>
             <div class="stage-controls">
               <button class="stage-btn" type="button" data-prev aria-label="Previous screen">‹</button>
               <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
               <button class="stage-btn" type="button" data-next aria-label="Next screen">›</button>
+            </div>
+            <div class="unit-wrap">
+              <div class="bezel">
+                <div class="glass-panel">
+                  <div class="screen-glass is-zoomable" data-stage>
+                    <img class="slide-layer is-active" src="../img/screens/pull-card.webp" alt="Post-pull summary card showing road-dyno whp, peak boost, knock, and IAT">
+                    <img class="slide-layer" src="../img/screens/drive-summary.webp" alt="Drive peaks summary screen shown when the car is turned off">
+                  </div>
+                </div>
+                <div class="bezel-chin">
+                  <svg class="chin-logo" viewBox="0 0 48.04 4.76" aria-label="PHANTOM" role="img">
+                    <defs>
+                      <mask id="phantom-chin-screens">
+                        <rect width="48.04" height="4.76" fill="#000"/>
+                        <g fill="#fff">
+                          <path d="M0.00,4.76 L1.23,4.76 L2.52,0.00 L1.28,0.00 Z"/>
+                          <path d="M0.30,3.63 L1.28,0.00 L4.87,0.00 L5.52,0.90 L5.02,2.74 L3.89,3.63 Z"/>
+                          <path d="M6.44,4.76 L7.67,4.76 L8.96,0.00 L7.72,0.00 Z"/>
+                          <path d="M9.96,4.76 L11.20,4.76 L12.48,0.00 L11.25,0.00 Z"/>
+                          <path d="M6.92,2.97 L11.68,2.97 L12.00,1.79 L7.24,1.79 Z"/>
+                          <path d="M13.16,4.76 L14.72,4.76 L16.27,2.58 L16.63,4.76 L18.20,4.76 L17.80,0.00 L16.12,0.00 Z"/>
+                          <path d="M20.16,4.76 L21.39,4.76 L22.68,0.00 L21.44,0.00 Z"/>
+                          <path d="M23.96,4.76 L25.20,4.76 L26.48,0.00 L25.25,0.00 Z"/>
+                          <path d="M21.44,0.00 L23.24,0.00 L25.20,4.76 L23.40,4.76 Z"/>
+                          <path d="M28.11,1.23 L32.59,1.23 L32.92,0.00 L28.44,0.00 Z"/>
+                          <path d="M28.78,4.76 L30.01,4.76 L31.30,0.00 L30.07,0.00 Z"/>
+                          <path d="M34.72,4.76 L37.52,4.76 L38.94,3.64 L39.62,1.12 L38.80,0.00 L36.00,0.00 L34.58,1.12 L33.90,3.64 Z"/>
+                          <path d="M40.60,4.76 L41.83,4.76 L43.12,0.00 L41.88,0.00 Z"/>
+                          <path d="M45.52,4.76 L46.76,4.76 L48.04,0.00 L46.81,0.00 Z"/>
+                          <path d="M41.88,0.00 L43.34,0.00 L44.74,3.53 L43.28,3.53 Z"/>
+                          <path d="M48.04,0.00 L46.59,0.00 L43.28,3.53 L44.74,3.53 Z"/>
+                        </g>
+                        <g fill="#000">
+                          <path d="M1.81,2.63 L2.25,1.00 L3.92,1.00 L4.30,1.53 L4.08,2.36 L3.74,2.63 Z"/>
+                          <path d="M35.72,3.53 L37.18,3.53 L37.89,2.97 L38.20,1.79 L37.80,1.23 L36.34,1.23 L35.63,1.79 L35.32,2.97 Z"/>
+                        </g>
+                      </mask>
+                    </defs>
+                    <rect width="48.04" height="4.76" fill="#0d0f14" mask="url(#phantom-chin-screens)"/>
+                  </svg>
+                </div>
+              </div>
             </div>
             <div class="stage-progress"><div class="stage-progress-bar"></div></div>
           </div>

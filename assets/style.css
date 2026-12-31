@@ -856,6 +856,33 @@ footer {
   border: 1px solid var(--border-strong);
   box-shadow: 0 22px 60px -28px rgba(0, 0, 0, 0.85);
 }
+.unit-showcase-stage {
+  position: relative;
+  padding: 58px 28px 34px;
+  background:
+    radial-gradient(560px 320px at 50% 18%, rgba(141, 116, 176, 0.14), transparent 72%),
+    radial-gradient(480px 260px at 78% 88%, rgba(207, 138, 92, 0.09), transparent 70%),
+    linear-gradient(180deg, #12131a 0%, #0b0c10 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.unit-showcase-stage .unit-wrap {
+  max-width: 640px;
+}
+.unit-showcase-stage .bezel {
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.92),
+    0 0 70px -30px rgba(180, 89, 106, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.18),
+    inset 1px 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.78);
+}
+.unit-showcase-stage .screen-glass {
+  user-select: none;
+  touch-action: pan-y;
+}
+.unit-showcase-stage .screen-glass.is-zoomable { cursor: zoom-in; }
 .stage-frame {
   position: relative;
   width: 100%;
@@ -1196,6 +1223,7 @@ footer {
   .order-actions .btn,
   .hub-actions .btn { width: 100%; }
   .layout-tab { padding: 7px 12px; font-size: 0.82rem; }
+  .unit-showcase-stage { padding: 54px 12px 20px; }
   .stage-footer { padding: 14px 14px 16px; }
   .theme-pill { padding: 6px 10px; font-size: 0.78rem; }
   .stage-btn { width: 30px; height: 30px; font-size: 0.82rem; }
