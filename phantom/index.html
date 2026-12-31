@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body>
   <header>
@@ -58,12 +58,13 @@
         <a class="btn btn-ghost" href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Ask a question in Discord</a>
       </div>
 
-      <div class="unit-stage">
+      <div class="unit-stage" data-showcase data-interval="4200" data-pause-on-pick="true">
         <div class="unit-wrap">
           <div class="bezel">
             <div class="glass-panel">
-              <div class="screen-glass">
-                <img id="hero-screen" src="../img/cluster.png" alt="Phantom Cluster layout showing boost dial, oil temp, and ignition">
+              <div class="screen-glass" data-stage>
+                <img class="slide-layer is-active" src="../img/cluster.png?v=2" alt="Phantom Cluster layout showing boost dial, oil temp, and ignition">
+                <img class="slide-layer" src="../img/focus.png?v=2" alt="Phantom Focus layout">
               </div>
             </div>
             <div class="bezel-chin">
@@ -103,20 +104,20 @@
         </div>
 
         <div class="layout-tabs" role="tablist" aria-label="Gauge layouts">
-          <button class="layout-tab" role="tab" aria-selected="true"
-                  data-src="../img/cluster.png"
+          <button class="layout-tab" role="tab" aria-selected="true" data-slide
+                  data-src="../img/cluster.png?v=2"
                   data-caption="Cluster — center dial with two half-dials and a 3-value bottom row.">Cluster</button>
-          <button class="layout-tab" role="tab" aria-selected="false"
-                  data-src="../img/focus.png"
+          <button class="layout-tab" role="tab" aria-selected="false" data-slide
+                  data-src="../img/focus.png?v=2"
                   data-caption="Focus — one oversized number with three supporting gauges beside it.">Focus</button>
-          <button class="layout-tab" role="tab" aria-selected="false"
-                  data-src="../img/quad.png"
+          <button class="layout-tab" role="tab" aria-selected="false" data-slide
+                  data-src="../img/quad.png?v=2"
                   data-caption="Quad — four large readings with live bars and min/max hold.">Quad</button>
-          <button class="layout-tab" role="tab" aria-selected="false"
-                  data-src="../img/six.png"
+          <button class="layout-tab" role="tab" aria-selected="false" data-slide
+                  data-src="../img/six.png?v=2"
                   data-caption="Grid — six readings at a glance. Swipe sideways on the screen to switch.">Grid</button>
         </div>
-        <p id="layout-caption" class="layout-caption">Cluster — center dial with two half-dials and a 3-value bottom row.</p>
+        <p class="layout-caption" data-stage-caption>Cluster — center dial with two half-dials and a 3-value bottom row.</p>
       </div>
 
       <div class="maker-strip" style="max-width: 760px;">
@@ -137,21 +138,73 @@
         </div>
 
         <div class="stack-gap">
-          <figure class="media-card" data-zoom="../img/themes.png">
-            <img src="../img/themes.png" alt="The twelve built-in day and night themes" loading="lazy">
-            <figcaption class="media-caption">
-              <span>12 built-in themes — 7 night, 5 day, plus custom color &amp; photo themes in PhantomLOG.</span>
-              <span class="hint">Click to zoom</span>
-            </figcaption>
-          </figure>
+          <!-- Interactive 12-Theme Slideshow -->
+          <div class="showcase-card" data-showcase data-interval="3400">
+            <div class="stage-frame is-zoomable" data-stage>
+              <img class="slide-layer is-active" src="../img/themes/ghostwerks.webp" alt="Ghostwerks theme on Phantom">
+              <img class="slide-layer" src="../img/themes/pure-dark.webp" alt="Pure Dark theme on Phantom">
+              <span class="stage-badge"><span class="stage-badge-dot" data-stage-dot style="background:#CF8A5C"></span><span data-stage-badge>Night · Default</span></span>
+              <div class="stage-controls">
+                <button class="stage-btn" type="button" data-prev aria-label="Previous theme">‹</button>
+                <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
+                <button class="stage-btn" type="button" data-next aria-label="Next theme">›</button>
+              </div>
+              <div class="stage-progress"><div class="stage-progress-bar"></div></div>
+            </div>
+            <div class="stage-footer">
+              <div class="stage-meta">
+                <div>
+                  <div class="stage-title" data-stage-title>Ghostwerks</div>
+                  <div class="stage-caption" data-stage-caption>Official Ghostwerks Dusk palette — true black, crisp white readings, steel-blue labels, and copper needles.</div>
+                </div>
+                <span class="stage-counter" data-stage-counter>1 / 12</span>
+              </div>
+              <div class="theme-pills" role="tablist" aria-label="Built-in themes">
+                <button class="theme-pill" type="button" role="tab" aria-selected="true" data-slide data-src="../img/themes/ghostwerks.webp" data-title="Ghostwerks" data-badge="Night · Default" data-dot="#CF8A5C" data-caption="Official Ghostwerks Dusk palette — true black, crisp white readings, steel-blue labels, and copper needles."><span class="pill-swatch" style="background:#000;--sw-accent:#CF8A5C"></span>Ghostwerks</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pure-dark.webp" data-title="Pure Dark" data-badge="Night" data-dot="#E4E8F0" data-caption="Pure monochrome white on true black with silver-white scales and zero color noise."><span class="pill-swatch" style="background:#000;--sw-accent:#E4E8F0"></span>Pure Dark</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/indigo.webp" data-title="Indigo" data-badge="Night" data-dot="#4565F8" data-caption="Classic late-90s VW blue cluster glow tuned for glossy glass on true black."><span class="pill-swatch" style="background:#000;--sw-accent:#4565F8"></span>Indigo</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/magma.webp" data-title="Magma" data-badge="Night" data-dot="#FF5232" data-caption="Ember orange-red readings on true black with high-contrast white warnings."><span class="pill-swatch" style="background:#000;--sw-accent:#FF5232"></span>Magma</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/amber.webp" data-title="Aviation Amber" data-badge="Night" data-dot="#FFB000" data-caption="Cockpit-inspired amber night lighting built to preserve dark adaptation."><span class="pill-swatch" style="background:#000;--sw-accent:#FFB000"></span>Amber</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/phosphor.webp" data-title="Phosphor" data-badge="Night" data-dot="#3DDC84" data-caption="Instrument phosphor green on true black — pairs cleanly with Digital numbers."><span class="pill-swatch" style="background:#000;--sw-accent:#3DDC84"></span>Phosphor</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pastel-night.webp" data-title="Pastel Night" data-badge="Night" data-dot="#CBA6F7" data-caption="Soft lilac and periwinkle readings on true black for a calmer cabin glow."><span class="pill-swatch" style="background:#000;--sw-accent:#CBA6F7"></span>Pastel Night</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/daybreak.webp" data-title="Daybreak" data-badge="Day" data-dot="#E85A34" data-caption="Cool sky-blue ground with deep ink-navy numbers and sunrise coral accents."><span class="pill-swatch" style="background:#DDE9F5;--sw-accent:#E85A34"></span>Daybreak</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/high-noon.webp" data-title="High Noon" data-badge="Day · Default" data-dot="#0055FF" data-caption="Pure white ground, jet-black numbers, and electric cobalt accents for maximum sun readability."><span class="pill-swatch" style="background:#FFFFFF;--sw-accent:#0055FF"></span>High Noon</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/track-day.webp" data-title="Track Day" data-badge="Day" data-dot="#D81624" data-caption="Motorsport white dial face with black readings and GTI racing-red needles."><span class="pill-swatch" style="background:#FAFAFA;--sw-accent:#D81624"></span>Track Day</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/golden-hour.webp" data-title="Golden Hour" data-badge="Day" data-dot="#CC5500" data-caption="Warm sunlit sand ground with espresso numbers and burnt copper needles."><span class="pill-swatch" style="background:#F4DCBD;--sw-accent:#CC5500"></span>Golden Hour</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/themes/pastel-day.webp" data-title="Pastel Day" data-badge="Day" data-dot="#6824D6" data-caption="Bright snow-lavender ground with crisp royal-violet readings and periwinkle bars."><span class="pill-swatch" style="background:#EAE4F7;--sw-accent:#6824D6"></span>Pastel Day</button>
+              </div>
+            </div>
+          </div>
 
-          <figure class="media-card" data-zoom="../img/styles.png">
-            <img src="../img/styles.png" alt="Needle styles, dial scales, number fonts, and card borders" loading="lazy">
-            <figcaption class="media-caption">
-              <span>Mix needles (Classic, Slim, Bold, Tip), scales (Dashes, Line, Dots, Fill), fonts, and cards.</span>
-              <span class="hint">Click to zoom</span>
-            </figcaption>
-          </figure>
+          <!-- Interactive Dial & Layout Styles Slideshow -->
+          <div class="showcase-card" data-showcase data-interval="3800">
+            <div class="stage-frame is-zoomable" data-stage>
+              <img class="slide-layer is-active" src="../img/styles/magma-bold.webp" alt="Magma theme with Bold needle and Line scale">
+              <img class="slide-layer" src="../img/styles/phosphor-fill.webp" alt="Phosphor theme with Tip needle, Fill scale, and Digital font">
+              <span class="stage-badge"><span class="stage-badge-dot" data-stage-dot style="background:#FF5232"></span><span data-stage-badge>Style</span></span>
+              <div class="stage-controls">
+                <button class="stage-btn" type="button" data-prev aria-label="Previous style">‹</button>
+                <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
+                <button class="stage-btn" type="button" data-next aria-label="Next style">›</button>
+              </div>
+              <div class="stage-progress"><div class="stage-progress-bar"></div></div>
+            </div>
+            <div class="stage-footer">
+              <div class="stage-meta">
+                <div>
+                  <div class="stage-title" data-stage-title>Bold Needle · Line Scale</div>
+                  <div class="stage-caption" data-stage-caption>Mix needles (Classic, Slim, Bold, Tip), scales (Dashes, Line, Dots, Fill), 7 number fonts, and open or card layouts.</div>
+                </div>
+                <span class="stage-counter" data-stage-counter>1 / 4</span>
+              </div>
+              <div class="theme-pills" role="tablist" aria-label="Dial and layout styles">
+                <button class="theme-pill" type="button" role="tab" aria-selected="true" data-slide data-src="../img/styles/magma-bold.webp" data-title="Bold Needle · Line Scale" data-badge="Cluster" data-dot="#FF5232" data-caption="Magma theme with Bold tapered needles and a clean solid Line scale."><span class="pill-swatch" style="background:#000;--sw-accent:#FF5232"></span>Magma · Bold</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/styles/phosphor-fill.webp" data-title="Tip Needle · Fill Scale · Digital" data-badge="Cluster" data-dot="#3DDC84" data-caption="Phosphor green with swept Fill arcs, minimal Tip indicator, and Digital numbers."><span class="pill-swatch" style="background:#000;--sw-accent:#3DDC84"></span>Phosphor · Fill</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/styles/amber-dots.webp" data-title="Classic Needle · Dots Scale" data-badge="Cluster" data-dot="#FFB000" data-caption="Aviation Amber with Classic needles and minimalist dotted tick marks."><span class="pill-swatch" style="background:#000;--sw-accent:#FFB000"></span>Amber · Dots</button>
+                <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/styles/pure-dark-cards.webp" data-title="Six-Gauge Grid · Soft Cards" data-badge="Grid" data-dot="#E4E8F0" data-caption="Pure Dark in 6-gauge Grid layout with subtle framed cards and thin borders."><span class="pill-swatch" style="background:#16161A;--sw-accent:#E4E8F0"></span>Pure Dark · Cards</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -191,13 +244,33 @@
           </div>
         </div>
 
-        <figure class="media-card" data-zoom="../img/screens.png">
-          <img src="../img/screens.png" alt="Pull summary card, drive peaks when car is off, and live flashing screen" loading="lazy">
-          <figcaption class="media-caption">
-            <span>Pull readout after a log · Drive peaks on shutdown · Live Simos.app flash status</span>
-            <span class="hint">Click to zoom</span>
-          </figcaption>
-        </figure>
+        <div class="showcase-card" data-showcase data-interval="4000">
+          <div class="stage-frame is-zoomable" data-stage>
+            <img class="slide-layer is-active" src="../img/screens/pull-card.webp" alt="Post-pull summary card showing road-dyno whp, peak boost, knock, and IAT">
+            <img class="slide-layer" src="../img/screens/drive-summary.webp" alt="Drive peaks summary screen shown when the car is turned off">
+            <span class="stage-badge"><span class="stage-badge-dot" data-stage-dot style="background:#CF8A5C"></span><span data-stage-badge>After a pull</span></span>
+            <div class="stage-controls">
+              <button class="stage-btn" type="button" data-prev aria-label="Previous screen">‹</button>
+              <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
+              <button class="stage-btn" type="button" data-next aria-label="Next screen">›</button>
+            </div>
+            <div class="stage-progress"><div class="stage-progress-bar"></div></div>
+          </div>
+          <div class="stage-footer">
+            <div class="stage-meta">
+              <div>
+                <div class="stage-title" data-stage-title>Post-Pull Summary Card</div>
+                <div class="stage-caption" data-stage-caption>Pop-up recap right after a pull: road-dyno whp, peak boost, worst knock cylinder, IAT rise, and flags.</div>
+              </div>
+              <span class="stage-counter" data-stage-counter>1 / 3</span>
+            </div>
+            <div class="theme-pills" role="tablist" aria-label="On-the-road screens">
+              <button class="theme-pill" type="button" role="tab" aria-selected="true" data-slide data-src="../img/screens/pull-card.webp" data-title="Post-Pull Summary Card" data-badge="After a pull" data-dot="#CF8A5C" data-caption="Pop-up recap right after a pull: road-dyno whp, peak boost, worst knock cylinder, IAT rise, and flags.">Post-Pull Card</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/screens/drive-summary.webp" data-title="Drive Peaks on Shutdown" data-badge="Car off" data-dot="#8CA4C8" data-caption="Automatically summarizes your drive’s peak values when you switch off, before entering low-power sleep.">Drive Summary</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/screens/flashing.webp" data-title="Live Simos.app Flash Status" data-badge="Flashing" data-dot="#FFC83D" data-caption="Switches automatically to a live stage-by-stage progress view whenever Simos.app flashes your ECU or DSG.">Flash Status</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -320,6 +393,6 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
     <img id="lightbox-img" src="" alt="">
   </div>
-  <script src="../assets/site.js"></script>
+  <script src="../assets/site.js?v=6"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=5">
+  <link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body>
   <header>
@@ -59,13 +59,48 @@
         <a class="btn btn-ghost" href="../phantom/">See Phantom Hardware</a>
       </div>
 
-      <figure class="media-card" data-zoom="../img/app.png">
-        <img src="../img/app.png" alt="PhantomLOG screens: car hub, pull card, ECU and DSG fault codes, and custom theme builder">
-        <figcaption class="media-caption">
-          <span>Car hub · Shareable pull card · ECU &amp; DSG fault codes · Custom theme &amp; background photo builder</span>
-          <span class="hint">Click to zoom</span>
-        </figcaption>
-      </figure>
+      <div class="phone-showcase" data-showcase data-interval="4000">
+        <div class="phone-device">
+          <div class="phone-screen" data-stage>
+            <div class="phone-camera" aria-hidden="true"></div>
+            <img class="slide-layer is-active" src="../img/app/hub.webp" alt="PhantomLOG Car Hub screen">
+            <img class="slide-layer" src="../img/app/pull.webp" alt="PhantomLOG Pull Summary card">
+            <div class="stage-progress"><div class="stage-progress-bar"></div></div>
+          </div>
+        </div>
+
+        <div class="phone-steps">
+          <div class="phone-steps-head">
+            <div class="section-label" style="margin-bottom:0;">Inside PhantomLOG</div>
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="stage-counter" data-stage-counter style="margin-right:4px;">1 / 4</span>
+              <button class="stage-btn" type="button" data-prev aria-label="Previous screen">‹</button>
+              <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
+              <button class="stage-btn" type="button" data-next aria-label="Next screen">›</button>
+            </div>
+          </div>
+
+          <button class="phone-step" type="button" role="tab" aria-selected="true" data-slide data-src="../img/app/hub.webp" data-alt="PhantomLOG Car Hub screen">
+            <div class="phone-step-title"><span>Car Hub</span><span class="phone-step-num">01</span></div>
+            <p>Connects automatically on Android 12+, shows live ECU &amp; DSG status, recent logs, last-drive pull metrics, and one-tap Record.</p>
+          </button>
+
+          <button class="phone-step" type="button" role="tab" aria-selected="false" data-slide data-src="../img/app/pull.webp" data-alt="PhantomLOG Pull Summary card">
+            <div class="phone-step-title"><span>Shareable Pull Card</span><span class="phone-step-num">02</span></div>
+            <p>Automatic road-dyno wheel &amp; crank estimates, peak boost curve, and instant knock or boost-target flags ready to save or share.</p>
+          </button>
+
+          <button class="phone-step" type="button" role="tab" aria-selected="false" data-slide data-src="../img/app/codes.webp" data-alt="PhantomLOG ECU and DSG Fault Codes screen">
+            <div class="phone-step-title"><span>ECU &amp; DSG Fault Codes</span><span class="phone-step-num">03</span></div>
+            <p>Reads active, stored, and pending fault codes across both engine and transmission modules and clears them cleanly with the engine off.</p>
+          </button>
+
+          <button class="phone-step" type="button" role="tab" aria-selected="false" data-slide data-src="../img/app/custom.webp" data-alt="PhantomLOG Custom Theme Builder screen">
+            <div class="phone-step-title"><span>Custom Theme &amp; Photo Builder</span><span class="phone-step-num">04</span></div>
+            <p>Pick your own colors, preview your layout live, and send a background photo straight to Phantom’s screen over Bluetooth.</p>
+          </button>
+        </div>
+      </div>
     </div>
 
     <section>
@@ -160,6 +195,6 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
     <img id="lightbox-img" src="" alt="">
   </div>
-  <script src="../assets/site.js"></script>
+  <script src="../assets/site.js?v=6"></script>
 </body>
 </html>
