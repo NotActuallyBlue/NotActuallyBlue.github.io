@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supported Cars, ECUs, DSGs &amp; PIDs — Ghostwerks</title>
+  <meta name="description" content="Inspect the exact PIDs supported for every Simos 18/19 ECU, DQ250 DSG, Haldex AWD, and OBD2 software version on Phantom and PhantomLOG.">
+  <meta property="og:title" content="Supported ECUs, DSGs &amp; Per-Version PIDs — Ghostwerks Phantom">
+  <meta property="og:description" content="Click any ECU, DSG, or Haldex software version to inspect every individual PID supported across HSL, Mode 22, and Standard OBD2.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://notactuallyblue.github.io/img/cluster.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <style>
+    .sup-hero { padding: 52px 0 24px; text-align: center; }
+    .sup-hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.8rem); font-weight: 700; line-height: 1.04; margin-bottom: 12px; }
+    .sup-hero .hero-sub { margin-bottom: 22px; }
+
+    .sup-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 auto 22px;
+    }
+    .sup-stat {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      text-align: left;
+    }
+    .sup-stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .sup-stat .n {
+      font-family: "Barlow Semi Condensed", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .sup-stat .n.warm { color: var(--warm); }
+    .sup-stat .n.cool { color: #9db8d9; }
+    .sup-stat .k { font-size: 0.81rem; color: var(--muted); line-height: 1.38; }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .mode-badge.hsl {
+      background: rgba(207, 138, 92, 0.20);
+      border: 1px solid rgba(207, 138, 92, 0.45);
+      color: #f4c8aa;
+    }
+    .mode-badge.m22 {
+      background: rgba(127, 155, 196, 0.18);
+      border: 1px solid rgba(127, 155, 196, 0.42);
+      color: #c7ddf7;
+    }
+    .mode-badge.obd {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #cfd5e2;
+    }
+
+    /* Main View Switcher */
+    .sup-view-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+    }
+    .sup-view-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 12px 16px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: all 0.15s ease;
+    }
+    .sup-view-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+    .sup-view-tab.is-active {
+      background: linear-gradient(135deg, rgba(141, 116, 176, 0.25), rgba(207, 138, 92, 0.20));
+      border-color: rgba(207, 138, 92, 0.5);
+      color: #fff;
+    }
+    .sup-tab-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+    .sup-view-tab.is-active .sup-tab-count {
+      background: rgba(207, 138, 92, 0.25);
+      color: #f6d5be;
+    }
+
+    /* Controls */
+    .sup-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 18px;
+    }
+    .sup-search-wrap { position: relative; width: 100%; }
+    .sup-search {
+      width: 100%;
+      background: #0b0c10;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 36px 10px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.89rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .sup-search:focus { border-color: var(--dusk-copper); }
+    .sup-search::placeholder { color: var(--dim); }
+    .sup-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+    .sup-clear.show { display: inline-block; }
+
+    .sup-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sup-filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .sup-filter-lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-right: 2px;
+    }
+    .sup-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .sup-pill:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+    .sup-pill.is-active {
+      background: linear-gradient(135deg, rgba(141, 116, 176, 0.28), rgba(180, 89, 106, 0.24));
+      border-color: rgba(207, 138, 92, 0.55);
+      color: #fff;
+    }
+
+    .sup-hint-bar {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 0 4px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sup-hint-bar strong { color: var(--text); }
+
+    .sup-testing-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 2px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .sup-testing-note .sup-new-tag {
+      font-size: 0.64rem;
+      padding: 2px 6px;
+    }
+
+    .sup-cat-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 12px;
+    }
+    .sup-cat-head:first-of-type { margin-top: 4px; }
+    .sup-cat-head h2 { font-size: 1.58rem; font-weight: 700; }
+    .sup-cat-count { font-size: 0.82rem; color: var(--dim); }
+
+    .sup-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .sup-card-top { margin-bottom: 14px; }
+    .sup-card-top h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
+    .sup-card-sub { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
+
+    /* Clickable Mode 22 / OBD2 Universal Bar */
+    .sup-mode-bar {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(127, 155, 196, 0.08);
+      border: 1px solid rgba(127, 155, 196, 0.26);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .sup-mode-bar:hover { background: rgba(127, 155, 196, 0.14); border-color: rgba(127, 155, 196, 0.48); }
+    .sup-mode-bar.is-selected {
+      background: rgba(127, 155, 196, 0.18);
+      border-color: #9db8d9;
+      box-shadow: 0 0 0 1px rgba(157, 184, 217, 0.35);
+    }
+    .sup-mode-bar.obd { background: rgba(255, 255, 255, 0.03); border-color: var(--border-strong); }
+    .sup-mode-bar.obd:hover { background: rgba(255, 255, 255, 0.06); }
+    .sup-mode-bar.obd.is-selected { border-color: #cfd5e2; }
+    .sup-mode-left { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-size: 0.86rem; color: var(--text); }
+    .sup-mode-note { color: var(--muted); font-size: 0.82rem; }
+    .sup-mode-right { display: inline-flex; align-items: center; gap: 8px; }
+    .sup-mode-pids { font-family: "JetBrains Mono", monospace; font-size: 0.84rem; font-weight: 600; color: #c7ddf7; white-space: nowrap; }
+    .sup-mode-bar.obd .sup-mode-pids { color: var(--text); }
+    .sup-inspect-cue { font-size: 0.76rem; color: var(--dim); }
+
+    /* HSL Sub-header + Clickable Chips */
+    .sup-hsl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .sup-hsl-head.no-border { margin-top: 0; padding-top: 0; border-top: 0; }
+    .sup-hsl-title { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .sup-hsl-sub { font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+    .sup-hsl-range { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--warm); }
+
+    .sup-grid-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(174px, 1fr));
+      gap: 8px;
+      margin-top: 11px;
+    }
+    .sup-chip {
+      width: 100%;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      background: #14161f;
+      border: 1px solid rgba(207, 138, 92, 0.22);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+    }
+    .sup-chip:hover { border-color: rgba(207, 138, 92, 0.6); background: #1a1d2a; transform: translateY(-1px); }
+    .sup-chip.is-new { border-color: rgba(207, 138, 92, 0.45); background: rgba(207, 138, 92, 0.08); }
+    .sup-chip.is-selected {
+      background: rgba(207, 138, 92, 0.20);
+      border-color: #cf8a5c;
+      box-shadow: 0 0 0 1px rgba(207, 138, 92, 0.5);
+    }
+    .sup-chip-ver {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sup-new-tag {
+      font-family: "Inter", sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(207, 138, 92, 0.26);
+      color: #f4c8aa;
+    }
+    .sup-chip-pids { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--warm); white-space: nowrap; }
+
+    /* Inline Per-Version PID Inspector Drawer */
+    .pid-drawer {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: #0d0f15;
+      border: 1px solid rgba(207, 138, 92, 0.42);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.75);
+      animation: drawerIn 0.16s ease-out;
+    }
+    .pid-drawer.is-m22 { border-color: rgba(127, 155, 196, 0.48); }
+    @keyframes drawerIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pid-drawer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pid-drawer-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+    .pid-drawer-title h4 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .pid-drawer-note { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .pid-drawer-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pid-drawer-filter {
+      background: #14161f;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      width: 190px;
+      outline: none;
+    }
+    .pid-drawer-filter:focus { border-color: var(--dusk-copper); }
+    .pid-drawer-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pid-drawer-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .pid-diff-bar {
+      font-size: 0.8rem;
+      color: #f4c8aa;
+      background: rgba(207, 138, 92, 0.10);
+      border: 1px solid rgba(207, 138, 92, 0.28);
+      border-radius: 9px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .pid-diff-bar strong { color: #fff; }
+
+    .pid-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(186px, 1fr));
+      gap: 6px;
+    }
+    .pid-tag {
+      background: #151822;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      color: #e4e7f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pid-tag.is-hit {
+      background: rgba(207, 138, 92, 0.20);
+      border-color: rgba(207, 138, 92, 0.65);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* All-PIDs Index Tab */
+    .pid-index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 8px;
+    }
+    .pid-index-row {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      background: #14161f;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .pid-index-row:hover { border-color: rgba(207, 138, 92, 0.5); background: #191c28; }
+    .pid-index-name { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+    .pid-index-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .pid-index-badges { display: inline-flex; gap: 4px; flex-shrink: 0; }
+
+    .sup-compact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .sup-compact-grid .sup-card { margin-bottom: 0; }
+
+    .sup-empty {
+      display: none;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .sup-empty.show { display: block; }
+    .sup-empty strong { color: var(--text); }
+
+    .sup-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 28px 0 68px;
+    }
+    .sup-note-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .sup-note-box h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .sup-note-box p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    @media (max-width: 820px) {
+      .sup-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sup-compact-grid, .sup-notes { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .sup-view-tabs { grid-template-columns: 1fr; }
+      .sup-stat-top { flex-direction: column; align-items: flex-start; }
+      .sup-card { padding: 18px 16px; }
+      .sup-grid-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pid-list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pid-drawer-filter { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks">
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../phantom/">Phantom</a>
+        <a href="../phantomlog/">PhantomLOG</a>
+        <a href="../logplot/">LogPlot</a>
+        <a href="./" class="active">Supported</a>
+        <a href="../try/">Try Demo</a>
+        <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <a class="nav-cta" href="../phantom/#order">Order Phantom · $159</a>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="../">Overview</a>
+      <a href="../phantom/">Phantom</a>
+      <a href="../phantomlog/">PhantomLOG</a>
+      <a href="../logplot/">LogPlot</a>
+      <a href="./" class="active">Supported</a>
+      <a href="../try/">Try Demo</a>
+      <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap sup-hero">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>Per-Version PID Lookup · ECU, DSG &amp; Haldex AWD</span>
+      </div>
+      <h1 class="display">Supported ECUs, DSGs &amp; Exact PIDs.</h1>
+      <p class="hero-sub">
+        Click any software version below to inspect every exact PID it supports—or search for a specific sensor to see which versions include it.
+        <strong>HSL requires a tune with HSL logging enabled</strong>; stock and non-HSL cars automatically use <strong>Mode 22</strong> with zero setup.
+      </p>
+    </div>
+
+    <div class="wrap">
+      <div class="sup-stats">
+        <div class="sup-stat">
+          <div class="sup-stat-top">
+            <div class="n warm">80–82 PIDs</div>
+            <span class="mode-badge hsl">HSL</span>
+          </div>
+          <div class="k">61 Simos 18.1 / 18.6 &amp; 18.10 versions <em>(requires HSL tune)</em></div>
+        </div>
+        <div class="sup-stat">
+          <div class="sup-stat-top">
+            <div class="n cool">48–49 PIDs</div>
+            <span class="mode-badge m22">Mode 22</span>
+          </div>
+          <div class="k">Every Simos 18 &amp; Mk8 Simos 19 ECU—stock or tuned</div>
+        </div>
+        <div class="sup-stat">
+          <div class="sup-stat-top">
+            <div class="n warm">51–53 PIDs</div>
+            <span class="mode-badge hsl">HSL</span>
+          </div>
+          <div class="k">10 DQ250 HSL versions <em>(requires HSL DSG tune; 10 PIDs Mode 22 on all DSGs)</em></div>
+        </div>
+        <div class="sup-stat">
+          <div class="sup-stat-top">
+            <div class="n">6 / 21 PIDs</div>
+            <span class="mode-badge obd">M22 / OBD2</span>
+          </div>
+          <div class="k">Haldex AWD Mode 22 (6 PIDs) &amp; Standard OBD2 (21 PIDs)</div>
+        </div>
+      </div>
+
+      <!-- View Switcher -->
+      <div class="sup-view-tabs" role="tablist" aria-label="Compatibility view">
+        <button class="sup-view-tab is-active" type="button" role="tab" aria-selected="true" data-view="versions">
+          <span>Software Versions (Click for PIDs)</span>
+          <span class="sup-tab-count" id="cnt-versions">78</span>
+        </button>
+        <button class="sup-view-tab" type="button" role="tab" aria-selected="false" data-view="pids">
+          <span>Browse All PIDs</span>
+          <span class="sup-tab-count" id="cnt-pids">161</span>
+        </button>
+      </div>
+
+      <!-- Unified Search + Filters -->
+      <div class="sup-controls" role="search" aria-label="Search software versions or PIDs">
+        <div class="sup-search-wrap">
+          <input id="sup-search" class="sup-search" type="text" placeholder="Search by software code OR exact PID (e.g. SC8H41, EGT, WG N75, Eth Content, Clutch 1 Temp, DQ250)..." autocomplete="off">
+          <button id="sup-clear" class="sup-clear" type="button" aria-label="Clear search">×</button>
+        </div>
+        <div class="sup-filter-row">
+          <div id="sup-mod-filters" class="sup-filter-group" role="tablist" aria-label="Filter by module"></div>
+          <div id="sup-proto-filters" class="sup-filter-group" role="tablist" aria-label="Filter by protocol"></div>
+        </div>
+        <p class="sup-testing-note">
+          <span class="sup-new-tag">New</span>
+          <span>Recently added. If a value looks off, <a class="link" href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">tell us on Discord</a>.</span>
+        </p>
+      </div>
+
+      <div id="sup-hint" class="sup-hint-bar"></div>
+      <div id="sup-empty" class="sup-empty"></div>
+      <div id="sup-root"></div>
+
+      <div class="sup-notes">
+        <div class="sup-note-box">
+          <h3 class="display">HSL vs. Mode 22</h3>
+          <p>
+            <strong>HSL (High-Speed Logging)</strong> requires a tune that supports HSL logging and unlocks 80–82 ECU PIDs or 51–53 DQ250 PIDs at high refresh rates.
+            <strong>Mode 22</strong> works on every stock or tuned Simos 18 (49 PIDs), Mk8 Simos 19 (48 PIDs), DSG (10 PIDs), and Haldex (6 PIDs) vehicle automatically—Phantom checks your car at startup and selects the fastest mode your tune supports.
+          </p>
+        </div>
+        <div class="sup-note-box">
+          <h3 class="display">Don’t know your software code?</h3>
+          <p>
+            You don’t need to check before ordering—<strong>Phantom</strong> and <strong>PhantomLOG</strong> identify your ECU and DSG software version automatically on first startup.
+            Want to verify a specific vehicle or tune before buying? Ask anytime in the <a class="link" href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Ghostwerks Discord</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks" style="height: 24px;">
+        <div class="foot-links">
+          <a href="../">Overview</a>
+          <a href="../phantom/">Phantom</a>
+          <a href="../phantomlog/">PhantomLOG</a>
+          <a href="../logplot/">LogPlot</a>
+          <a href="./" class="active">Supported</a>
+          <a href="../try/">Try Demo</a>
+          <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+          <a href="https://github.com/NotActuallyBlue/Phantom" target="_blank" rel="noopener">GitHub</a>
+          <a href="../privacy/">Privacy</a>
+        </div>
+      </div>
+      <div class="legal">
+        <p>
+          Volkswagen, Audi, Golf, GTI, Haldex, and other names used here belong to their owners. Ghostwerks isn’t affiliated with or endorsed by them.
+        </p>
+        <p>Phantom, PhantomLOG, and LogPlot are all rights reserved. Ghostwerks.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const GROUP_DESC = {
+        "Simos 18.1 / 18.6": "Mk7 & Mk7.5 GTI, Golf R, Audi A3 & S3, GLI, and related MQB 2.0T/1.8T platforms",
+        "Simos 18.10": "Later Mk7.5 GTI, GLI, Audi A3 & related MQB platforms",
+        "Simos 19 (Mk8)": "Mk8 GTI, Golf R, Audi S3 & related MQB Evo platforms",
+        "Other ECUs": "Non-Simos vehicles with standard OBD2 support",
+        "DQ250": "6-speed wet-clutch DSG transmission",
+        "Other DSGs": "Other supported VW/Audi DSG transmissions via Mode 22",
+        "Haldex": "VW / Audi AWD coupling (Golf R, Audi S3, and related AWD platforms)"
+      };
+
+      const root = document.getElementById("sup-root");
+      const modFiltersEl = document.getElementById("sup-mod-filters");
+      const protoFiltersEl = document.getElementById("sup-proto-filters");
+      const hintEl = document.getElementById("sup-hint");
+      const emptyEl = document.getElementById("sup-empty");
+      const searchEl = document.getElementById("sup-search");
+      const clearEl = document.getElementById("sup-clear");
+      const cntVersions = document.getElementById("cnt-versions");
+      const cntPids = document.getElementById("cnt-pids");
+
+      let DATA = null;
+      let CLEAN_NAMES = [];
+      let PID_INDEX = []; // [{ id, name, cats:Set, modes:Set, versionCount, versions:[...] }]
+
+      let activeView = "versions"; // versions | pids
+      let modFilter = "all";       // all | ecu | dsg | awd
+      let protoFilter = "all";     // all | hsl | m22 | obd | new
+      let selectedKey = null;      // `${cat}|${groupName}|${version}|${mode}`
+      let drawerQuery = "";
+
+      const MOD_FILTERS = [["all", "All"], ["ecu", "ECU"], ["dsg", "DSG"], ["awd", "AWD"]];
+      const VERSION_PROTOS = [["all", "All Modes"], ["hsl", "HSL"], ["m22", "Mode 22"], ["obd", "OBD2"], ["new", "New"]];
+      const PID_PROTOS = [["all", "All Modes"], ["hsl", "HSL"], ["m22", "Mode 22"], ["obd", "OBD2"]];
+
+      function cleanName(raw) {
+        return raw;
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function modeKey(mode) {
+        return mode === "HSL" ? "hsl" : mode === "Mode 22" ? "m22" : "obd";
+      }
+      function modeBadge(m) {
+        if (m === "hsl" || m === "HSL") return '<span class="mode-badge hsl">HSL</span>';
+        if (m === "m22" || m === "Mode 22") return '<span class="mode-badge m22">Mode 22</span>';
+        return '<span class="mode-badge obd">OBD2</span>';
+      }
+      function verKey(cat, gName, v) {
+        return `${cat}|${gName}|${v.version}|${v.mode}`;
+      }
+      function pidRange(list) {
+        const nums = list.map((x) => x.pids);
+        const lo = Math.min(...nums), hi = Math.max(...nums);
+        return lo === hi ? `${lo} PIDs` : `${lo}–${hi} PIDs`;
+      }
+
+      function buildPidIndex() {
+        const map = CLEAN_NAMES.map((name, id) => ({
+          id,
+          name,
+          cats: new Set(),
+          modes: new Set(),
+          hslCount: 0,
+          m22Count: 0,
+          obdCount: 0,
+          totalCount: 0
+        }));
+        for (const cat of ["ecu", "dsg", "awd"]) {
+          for (const g of DATA[cat]) {
+            for (const v of g.versions) {
+              const mk = modeKey(v.mode);
+              for (const idx of v.names) {
+                const entry = map[idx];
+                if (!entry) continue;
+                entry.cats.add(cat);
+                entry.modes.add(mk);
+                entry.totalCount++;
+                if (mk === "hsl") entry.hslCount++;
+                else if (mk === "m22") entry.m22Count++;
+                else entry.obdCount++;
+              }
+            }
+          }
+        }
+        PID_INDEX = map.filter((x) => x.totalCount > 0).sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      function renderFilters() {
+        const protos = activeView === "versions" ? VERSION_PROTOS : PID_PROTOS;
+        if (!protos.some(([k]) => k === protoFilter)) protoFilter = "all";
+        modFiltersEl.innerHTML =
+          '<span class="sup-filter-lbl">Module</span>' +
+          MOD_FILTERS.map(([k, lbl]) => `<button class="sup-pill ${modFilter === k ? "is-active" : ""}" type="button" data-mod="${k}">${lbl}</button>`).join("");
+        protoFiltersEl.innerHTML =
+          '<span class="sup-filter-lbl">Protocol</span>' +
+          protos.map(([k, lbl]) => `<button class="sup-pill ${protoFilter === k ? "is-active" : ""}" type="button" data-proto="${k}">${lbl}</button>`).join("");
+      }
+
+      function versionMatches(cat, g, v, q, mod, proto) {
+        if (mod !== "all" && cat !== mod) return false;
+        const mk = modeKey(v.mode);
+        if (proto === "hsl" && mk !== "hsl") return false;
+        if (proto === "m22" && mk !== "m22") return false;
+        if (proto === "obd" && mk !== "obd") return false;
+        if (proto === "new" && !v.new) return false;
+        if (!q) return true;
+        const meta = `${cat} ${g.name} ${GROUP_DESC[g.name] || ""} ${v.version} ${v.mode} ${v.pids}`.toLowerCase();
+        if (meta.includes(q)) return true;
+        // Also match if ANY of this version's exact PIDs match the search query!
+        return v.names.some((idx) => CLEAN_NAMES[idx].toLowerCase().includes(q));
+      }
+
+      function pidMatches(p, q, mod, proto) {
+        if (mod !== "all" && !p.cats.has(mod)) return false;
+        if (proto !== "all" && !p.modes.has(proto)) return false;
+        if (!q) return true;
+        return p.name.toLowerCase().includes(q);
+      }
+
+      // Compute which PIDs are omitted compared to the largest-PID version of the same group & mode
+      function missingComparedToMax(group, v) {
+        const sameMode = group.versions.filter((x) => x.mode === v.mode);
+        if (sameMode.length < 2) return [];
+        const maxVer = sameMode.reduce((best, cur) => (cur.pids > best.pids ? cur : best), sameMode[0]);
+        if (v.pids >= maxVer.pids) return [];
+        const mine = new Set(v.names);
+        return maxVer.names.filter((idx) => !mine.has(idx)).map((idx) => CLEAN_NAMES[idx]);
+      }
+
+      function renderDrawer(cat, g, v, globalQ) {
+        const mk = modeKey(v.mode);
+        const titleVer = cat === "dsg" && g.name === "DQ250" && v.mode === "HSL" ? `SW ${v.version}` : v.version;
+        const allNames = v.names.map((idx) => CLEAN_NAMES[idx]);
+        const dq = drawerQuery.trim().toLowerCase();
+        const shownNames = dq ? allNames.filter((n) => n.toLowerCase().includes(dq)) : allNames;
+        const missing = missingComparedToMax(g, v);
+
+        const modeExplain =
+          mk === "hsl"
+            ? (v.new
+                ? "Requires a tune with HSL logging enabled · Recently added—if a value looks off, tell us on Discord."
+                : "Requires a tune with HSL logging enabled.")
+            : mk === "m22"
+              ? "Works automatically on stock and tuned vehicles."
+              : "Standard OBD2 fallback on non-Simos vehicles.";
+
+        return `
+          <div class="pid-drawer ${mk === "m22" ? "is-m22" : ""}" id="active-pid-drawer">
+            <div class="pid-drawer-head">
+              <div>
+                <div class="pid-drawer-title">
+                  <h4>${esc(g.name)} · ${esc(titleVer)}</h4>
+                  ${modeBadge(mk)}
+                  <span class="mono" style="font-size:0.84rem;color:${mk === "hsl" ? "var(--warm)" : "#c7ddf7"};">${v.pids} exact PIDs</span>
+                </div>
+                <div class="pid-drawer-note">${modeExplain}</div>
+              </div>
+              <div class="pid-drawer-actions">
+                <input id="drawer-filter" class="pid-drawer-filter" type="text" placeholder="Filter these ${v.pids} PIDs..." value="${esc(drawerQuery)}" autocomplete="off">
+                <button class="pid-drawer-close" type="button" data-close-drawer>× Close</button>
+              </div>
+            </div>
+            ${
+              missing.length
+                ? `<div class="pid-diff-bar">Compared to the largest ${esc(g.name)} ${esc(v.mode)} list, this software version omits: <strong>${missing.map(esc).join(", ")}</strong>.</div>`
+                : ""
+            }
+            <div class="pid-list-grid">
+              ${
+                shownNames.length
+                  ? shownNames
+                      .map((n) => {
+                        const hit = (globalQ && n.toLowerCase().includes(globalQ)) || (dq && n.toLowerCase().includes(dq));
+                        return `<div class="pid-tag ${hit ? "is-hit" : ""}">${esc(n)}</div>`;
+                      })
+                      .join("")
+                  : `<div style="grid-column:1/-1;color:var(--muted);font-size:0.84rem;padding:8px 2px;">No PIDs in this version match "${esc(drawerQuery)}".</div>`
+              }
+            </div>
+          </div>`;
+      }
+
+      function renderGroupCard(cat, g, matches, globalQ) {
+        const base = matches.find((v) => v.mode !== "HSL");
+        const hsl = matches.filter((v) => v.mode === "HSL");
+        const label = cat === "dsg" && g.name === "DQ250" ? "SW " : "";
+        const isObd = base && base.mode === "Standard OBD2";
+
+        const selectedInGroup = matches.find((v) => verKey(cat, g.name, v) === selectedKey);
+        const baseKey = base ? verKey(cat, g.name, base) : "";
+
+        return `
+          <article class="sup-card">
+            <div class="sup-card-top">
+              <h3 class="display">${esc(g.name)}</h3>
+              <p class="sup-card-sub">${esc(GROUP_DESC[g.name] || "")}</p>
+            </div>
+            ${
+              base
+                ? `<button type="button" class="sup-mode-bar ${isObd ? "obd" : ""} ${selectedKey === baseKey ? "is-selected" : ""}" data-select="${esc(baseKey)}">
+                     <div class="sup-mode-left">
+                       ${modeBadge(base.mode)}
+                       <strong>${esc(base.version)}</strong>
+                       <span class="sup-mode-note">${isObd ? "Basic OBD2 telemetry" : "Works on stock & tuned cars automatically"}</span>
+                     </div>
+                     <span class="sup-mode-right">
+                       <span class="sup-mode-pids">${base.pids} PIDs</span>
+                       <span class="sup-inspect-cue">${selectedKey === baseKey ? "▲ Hide" : "▼ Inspect"}</span>
+                     </span>
+                   </button>`
+                : ""
+            }
+            ${
+              hsl.length
+                ? `<div class="sup-hsl-head ${base ? "" : "no-border"}">
+                     <span class="sup-hsl-title">
+                       <span class="mode-badge hsl">HSL</span>
+                       <span>High-Speed Logging (${hsl.length} version${hsl.length === 1 ? "" : "s"})</span>
+                       <span class="sup-hsl-sub">· Requires an HSL-enabled tune</span>
+                     </span>
+                     <span class="sup-hsl-range">${pidRange(hsl)}</span>
+                   </div>
+                   <div class="sup-grid-chips">
+                    ${hsl
+                      .map((v) => {
+                        const k = verKey(cat, g.name, v);
+                        return `
+                        <button type="button" class="sup-chip ${v.new ? "is-new" : ""} ${selectedKey === k ? "is-selected" : ""}" data-select="${esc(k)}">
+                          <span class="sup-chip-ver">${label}${esc(v.version)}${v.new ? '<span class="sup-new-tag">New</span>' : ""}</span>
+                          <span class="sup-chip-pids">${v.pids} PIDs</span>
+                        </button>`;
+                      })
+                      .join("")}
+                   </div>`
+                : ""
+            }
+            ${selectedInGroup ? renderDrawer(cat, g, selectedInGroup, globalQ) : ""}
+          </article>`;
+      }
+
+      function render() {
+        if (!DATA) return;
+        const q = searchEl.value.trim().toLowerCase();
+        clearEl.classList.toggle("show", q.length > 0);
+
+        let vCount = 0;
+        for (const cat of ["ecu", "dsg", "awd"]) {
+          for (const g of DATA[cat]) {
+            for (const v of g.versions) if (versionMatches(cat, g, v, q, activeView === "versions" ? modFilter : "all", activeView === "versions" ? protoFilter : "all")) vCount++;
+          }
+        }
+        const pMatches = PID_INDEX.filter((p) => pidMatches(p, q, activeView === "pids" ? modFilter : "all", activeView === "pids" ? protoFilter : "all"));
+        cntVersions.textContent = vCount;
+        cntPids.textContent = pMatches.length;
+
+        let html = "";
+        let shown = 0;
+
+        if (activeView === "versions") {
+          const sections = [
+            { key: "ecu", title: "Engine Control Units (ECU)" },
+            { key: "dsg", title: "Transmissions (DSG)" },
+            { key: "awd", title: "All-Wheel Drive (AWD)" }
+          ];
+          for (const sec of sections) {
+            const fullCards = [];
+            const compactCards = [];
+            let secCount = 0;
+            for (const g of DATA[sec.key]) {
+              const matches = g.versions.filter((v) => versionMatches(sec.key, g, v, q, modFilter, protoFilter));
+              if (!matches.length) continue;
+              secCount += matches.length;
+              shown += matches.length;
+              const isSelectedHere = matches.some((v) => verKey(sec.key, g.name, v) === selectedKey);
+              if (matches.some((v) => v.mode === "HSL") || isSelectedHere) fullCards.push(renderGroupCard(sec.key, g, matches, q));
+              else compactCards.push(renderGroupCard(sec.key, g, matches, q));
+            }
+            if (fullCards.length || compactCards.length) {
+              html += `
+                <div class="sup-cat-head">
+                  <h2 class="display">${sec.title}</h2>
+                  <span class="sup-cat-count mono">${secCount} ${secCount === 1 ? "entry" : "entries"}</span>
+                </div>
+                ${fullCards.join("")}
+                ${compactCards.length > 1 ? `<div class="sup-compact-grid">${compactCards.join("")}</div>` : compactCards.join("")}`;
+            }
+          }
+          hintEl.innerHTML = shown > 0
+            ? (q
+                ? `<span>Showing <strong>${shown}</strong> software version${shown === 1 ? "" : "s"} matching <strong>"${esc(searchEl.value.trim())}"</strong> — click any version to inspect its exact PIDs.</span>`
+                : `<span><strong>Click any software version or Mode 22 bar</strong> to inspect every exact PID it supports.</span>`)
+            : "";
+        } else {
+          shown = pMatches.length;
+          if (shown > 0) {
+            html = `
+              <article class="sup-card">
+                <div class="sup-card-top" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+                  <div>
+                    <h3 class="display">All Supported PIDs</h3>
+                    <p class="sup-card-sub">Click any PID to see every exact software version that supports it.</p>
+                  </div>
+                  <span class="sup-cat-count mono">${shown} PID${shown === 1 ? "" : "s"}</span>
+                </div>
+                <div class="pid-index-grid">
+                  ${pMatches
+                    .map((p) => {
+                      const parts = [];
+                      if (p.hslCount) parts.push(`${p.hslCount} HSL`);
+                      if (p.m22Count) parts.push(`${p.m22Count} Mode 22`);
+                      if (p.obdCount) parts.push("OBD2");
+                      return `
+                      <button type="button" class="pid-index-row" data-jump-pid="${esc(p.name)}">
+                        <div>
+                          <div class="pid-index-name">${esc(p.name)}</div>
+                          <div class="pid-index-sub">${parts.join(" · ")}</div>
+                        </div>
+                        <div class="pid-index-badges">${[...p.modes].map(modeBadge).join("")}</div>
+                      </button>`;
+                    })
+                    .join("")}
+                </div>
+              </article>`;
+          }
+          hintEl.innerHTML = shown > 0
+            ? `<span>Showing <strong>${shown}</strong> unique PIDs across all 78 software entries — click any PID to filter software versions.</span>`
+            : "";
+        }
+
+        root.innerHTML = html;
+        emptyEl.classList.toggle("show", shown === 0);
+        if (shown === 0) {
+          emptyEl.innerHTML = `No matches for <strong>"${esc(searchEl.value.trim())}"</strong> under the current filters.<br>Even if your exact code isn’t listed for HSL, all Simos 18 &amp; 19 ECUs, DSGs, and Haldex units work automatically via Mode 22—or ask in <a class="link" href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>.`;
+        }
+      }
+
+      document.querySelectorAll(".sup-view-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeView = b.dataset.view;
+          protoFilter = "all";
+          document.querySelectorAll(".sup-view-tab").forEach((x) => {
+            const on = x === b;
+            x.classList.toggle("is-active", on);
+            x.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          renderFilters();
+          render();
+        });
+      });
+
+      modFiltersEl.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-mod]");
+        if (!b) return;
+        modFilter = b.dataset.mod;
+        renderFilters();
+        render();
+      });
+
+      protoFiltersEl.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-proto]");
+        if (!b) return;
+        protoFilter = b.dataset.proto;
+        renderFilters();
+        render();
+      });
+
+      root.addEventListener("click", (e) => {
+        const closeBtn = e.target.closest("[data-close-drawer]");
+        if (closeBtn) {
+          selectedKey = null;
+          drawerQuery = "";
+          render();
+          return;
+        }
+        const sel = e.target.closest("[data-select]");
+        if (sel) {
+          const k = sel.dataset.select;
+          if (selectedKey === k) {
+            selectedKey = null;
+            drawerQuery = "";
+          } else {
+            selectedKey = k;
+            drawerQuery = "";
+          }
+          render();
+          const d = document.getElementById("active-pid-drawer");
+          if (d) d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+        const jump = e.target.closest("[data-jump-pid]");
+        if (jump) {
+          searchEl.value = jump.dataset.jumpPid;
+          activeView = "versions";
+          modFilter = "all";
+          protoFilter = "all";
+          selectedKey = null;
+          document.querySelectorAll(".sup-view-tab").forEach((x) => {
+            const on = x.dataset.view === "versions";
+            x.classList.toggle("is-active", on);
+            x.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          renderFilters();
+          render();
+        }
+      });
+
+      root.addEventListener("input", (e) => {
+        if (e.target && e.target.id === "drawer-filter") {
+          drawerQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const next = document.getElementById("drawer-filter");
+          if (next) {
+            next.focus();
+            next.setSelectionRange(pos, pos);
+          }
+        }
+      });
+
+      searchEl.addEventListener("input", render);
+      clearEl.addEventListener("click", () => {
+        searchEl.value = "";
+        searchEl.focus();
+        render();
+      });
+
+      fetch("./data.json")
+        .then((r) => r.json())
+        .then((json) => {
+          DATA = json;
+          CLEAN_NAMES = DATA.names.map(cleanName);
+          buildPidIndex();
+          renderFilters();
+          render();
+        })
+        .catch(() => {
+          root.innerHTML = '<div class="sup-card">Could not load compatibility data. Please reload the page.</div>';
+        });
+    })();
+  </script>
+</body>
+</html>

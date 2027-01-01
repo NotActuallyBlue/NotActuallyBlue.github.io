@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try Phantom &amp; PhantomLOG — Ghostwerks</title>
+  <meta name="description" content="Interactive browser simulator for Phantom and PhantomLOG: switch layouts and all 12 themes live, run a 3rd-gear pull, test Ghost Mode, and preview app handoff.">
+  <meta property="og:title" content="Try Phantom &amp; PhantomLOG — Interactive Live Demo">
+  <meta property="og:description" content="Test-drive the 4.3-inch Phantom touchscreen and paired PhantomLOG Android app live in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://notactuallyblue.github.io/img/cluster.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <link rel="stylesheet" href="../assets/try.css?v=5">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks">
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../phantom/">Phantom</a>
+        <a href="../phantomlog/">PhantomLOG</a>
+        <a href="../logplot/">LogPlot</a>
+        <a href="../supported/">Supported</a>
+        <a href="./" class="active">Try Demo</a>
+        <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <a class="nav-cta" href="../phantom/#order">Order Phantom · $159</a>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="../">Overview</a>
+      <a href="../phantom/">Phantom</a>
+      <a href="../phantomlog/">PhantomLOG</a>
+      <a href="../logplot/">LogPlot</a>
+      <a href="../supported/">Supported</a>
+      <a href="./" class="active">Try Demo</a>
+      <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap try-hero">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>Interactive Demo · Simulated Mk7 GTI Telemetry</span>
+      </div>
+      <h1 class="display">Try Phantom &amp; PhantomLOG live.</h1>
+      <p class="hero-sub">
+        Both screens stay in sync live—just like Bluetooth in the car. Tap <strong>Phantom’s</strong> screen to open its bottom bar, customize layouts, needles, and all 12 themes from <strong>PhantomLOG</strong>, or hit <strong>3rd-Gear Pull</strong>.
+      </p>
+    </div>
+
+    <div class="wrap" style="max-width: 1168px;">
+      <!-- Drive Telemetry Control Bar -->
+      <div class="drive-bar" role="region" aria-label="Simulated car telemetry controls">
+        <div class="drive-presets">
+          <span class="drive-label">Drive Sim</span>
+          <button class="drive-btn pull-btn" type="button" data-drive="pull">⚡ 3rd-Gear Pull</button>
+          <button class="drive-btn" type="button" data-drive="idle">Idle</button>
+          <button class="drive-btn is-active" type="button" data-drive="cruise">Cruise</button>
+          <button class="drive-btn" type="button" data-drive="cold">Cold Oil</button>
+          <button class="drive-btn alert-btn" type="button" data-drive="alert">Knock Alert</button>
+          <button class="drive-btn" type="button" data-drive="off">Engine Off</button>
+        </div>
+
+        <div class="throttle-box">
+          <label for="throttle-slider">Throttle</label>
+          <input id="throttle-slider" type="range" min="0" max="100" value="56">
+          <span id="throttle-val" class="throttle-val mono">5650 rpm</span>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Live Phantom Unit + Paired PhantomLOG Phone -->
+      <div class="sim-grid">
+        <section class="sim-phantom-wrap" aria-label="Interactive Phantom 4.3-inch hardware display">
+          <div class="sim-col-head">
+            <span class="sim-col-title"><span class="sim-live-dot"></span> Phantom 4.3" Display</span>
+            <span class="sim-hint">Tap screen for bottom action bar</span>
+          </div>
+
+          <div class="unit-wrap">
+            <div class="bezel">
+              <div class="glass-panel">
+                <div class="screen-glass">
+                  <canvas id="phantom-canvas" class="sim-canvas" aria-label="Live interactive Phantom display"></canvas>
+                </div>
+              </div>
+              <div class="bezel-chin">
+                <svg class="chin-logo" viewBox="0 0 48.04 4.76" aria-label="PHANTOM" role="img">
+                  <defs>
+                    <mask id="phantom-chin-try">
+                      <rect width="48.04" height="4.76" fill="#000"/>
+                      <g fill="#fff">
+                        <path d="M0.00,4.76 L1.23,4.76 L2.52,0.00 L1.28,0.00 Z"/>
+                        <path d="M0.30,3.63 L1.28,0.00 L4.87,0.00 L5.52,0.90 L5.02,2.74 L3.89,3.63 Z"/>
+                        <path d="M6.44,4.76 L7.67,4.76 L8.96,0.00 L7.72,0.00 Z"/>
+                        <path d="M9.96,4.76 L11.20,4.76 L12.48,0.00 L11.25,0.00 Z"/>
+                        <path d="M6.92,2.97 L11.68,2.97 L12.00,1.79 L7.24,1.79 Z"/>
+                        <path d="M13.16,4.76 L14.72,4.76 L16.27,2.58 L16.63,4.76 L18.20,4.76 L17.80,0.00 L16.12,0.00 Z"/>
+                        <path d="M20.16,4.76 L21.39,4.76 L22.68,0.00 L21.44,0.00 Z"/>
+                        <path d="M23.96,4.76 L25.20,4.76 L26.48,0.00 L25.25,0.00 Z"/>
+                        <path d="M21.44,0.00 L23.24,0.00 L25.20,4.76 L23.40,4.76 Z"/>
+                        <path d="M28.11,1.23 L32.59,1.23 L32.92,0.00 L28.44,0.00 Z"/>
+                        <path d="M28.78,4.76 L30.01,4.76 L31.30,0.00 L30.07,0.00 Z"/>
+                        <path d="M34.72,4.76 L37.52,4.76 L38.94,3.64 L39.62,1.12 L38.80,0.00 L36.00,0.00 L34.58,1.12 L33.90,3.64 Z"/>
+                        <path d="M40.60,4.76 L41.83,4.76 L43.12,0.00 L41.88,0.00 Z"/>
+                        <path d="M45.52,4.76 L46.76,4.76 L48.04,0.00 L46.81,0.00 Z"/>
+                        <path d="M41.88,0.00 L43.34,0.00 L44.74,3.53 L43.28,3.53 Z"/>
+                        <path d="M48.04,0.00 L46.59,0.00 L43.28,3.53 L44.74,3.53 Z"/>
+                      </g>
+                      <g fill="#000">
+                        <path d="M1.81,2.63 L2.25,1.00 L3.92,1.00 L4.30,1.53 L4.08,2.36 L3.74,2.63 Z"/>
+                        <path d="M35.72,3.53 L37.18,3.53 L37.89,2.97 L38.20,1.79 L37.80,1.23 L36.34,1.23 L35.63,1.79 L35.32,2.97 Z"/>
+                      </g>
+                    </mask>
+                  </defs>
+                  <rect width="48.04" height="4.76" fill="#0d0f14" mask="url(#phantom-chin-try)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="unit-cable" aria-hidden="true"></div>
+          </div>
+
+          <div class="phantom-quickbar">
+            <div class="phantom-quick-meta">
+              <span>Layout: <strong id="meta-layout">Cluster</strong></span>
+              <span>Theme: <strong id="meta-theme">Ghostwerks</strong></span>
+            </div>
+            <div class="phantom-quick-actions">
+              <button class="mini-btn" type="button" id="btn-quick-rec">● Record Log</button>
+              <button class="mini-btn" type="button" id="btn-quick-reset">Clear Max</button>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Interactive PhantomLOG Android companion app">
+          <div class="sim-col-head">
+            <span class="sim-col-title"><span class="sim-live-dot"></span> PhantomLOG</span>
+            <span class="sim-hint">Synced live</span>
+          </div>
+
+          <div class="sim-phone">
+            <div class="sim-phone-screen">
+              <div class="sim-phone-status">
+                <span id="phone-clock" class="mono">4:06</span>
+                <div class="sim-phone-camera" aria-hidden="true"></div>
+                <span>BT · 5G</span>
+              </div>
+
+              <div id="phone-body" class="sim-phone-body"></div>
+              <div id="phone-actionbar" class="sim-phone-actionbar is-hidden"></div>
+
+              <nav class="sim-phone-nav" aria-label="PhantomLOG tabs">
+                <button class="pnav-btn" type="button" data-tab="car">
+                  <span class="pnav-pill">
+                    <svg viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+                  </span>
+                  <span>Car</span>
+                </button>
+                <button class="pnav-btn" type="button" data-tab="logs">
+                  <span class="pnav-pill">
+                    <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+                  </span>
+                  <span>Logs</span>
+                </button>
+                <button class="pnav-btn is-active" type="button" data-tab="phantom">
+                  <span class="pnav-pill">
+                    <svg viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0z"/></svg>
+                  </span>
+                  <span>Phantom</span>
+                </button>
+              </nav>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="try-cta-strip">
+        <div>
+          <h3 class="display">Like how it feels?</h3>
+          <p>Phantom is assembled by hand in small batches—$159 Early Adopter with free US &amp; Canada shipping, and PhantomLOG is free forever.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="../phantom/#order">Order Phantom — $159</a>
+          <a class="btn btn-ghost" href="../phantom/">Full Specs &amp; Photos</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks" style="height: 24px;">
+        <div class="foot-links">
+          <a href="../">Overview</a>
+          <a href="../phantom/">Phantom</a>
+          <a href="../phantomlog/">PhantomLOG</a>
+          <a href="../logplot/">LogPlot</a>
+          <a href="../supported/">Supported</a>
+          <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+          <a href="https://github.com/NotActuallyBlue/Phantom" target="_blank" rel="noopener">GitHub</a>
+          <a href="../privacy/">Privacy</a>
+        </div>
+      </div>
+      <div class="legal">
+        <p>
+          This browser demo simulates Mk7 GTI telemetry so you can preview Phantom’s layouts, themes, alerts, and PhantomLOG controls before purchasing.
+        </p>
+        <p>
+          Volkswagen, Audi, Golf, GTI, Android, and Bluetooth belong to their owners. Ghostwerks isn’t affiliated with or endorsed by them.
+        </p>
+        <p>Phantom, PhantomLOG, and LogPlot are all rights reserved. Ghostwerks.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/try.js?v=3"></script>
+</body>
+</html>
