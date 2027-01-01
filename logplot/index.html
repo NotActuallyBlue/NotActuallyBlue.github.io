@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LogPlot — Ghostwerks</title>
-  <meta name="description" content="Free, fast Linux desktop log viewer for VW and Audi Simos CSV logs from Simos.app, PhantomLOG, and Simos Tools. Includes road dyno, Analyze, heatmaps, and MCP AI connector.">
+  <meta name="description" content="Free, fast Windows and Linux desktop log viewer for VW and Audi Simos CSV logs from Simos.app, PhantomLOG, and Simos Tools. Includes road dyno, Analyze, heatmaps, and MCP AI connector.">
   <meta property="og:title" content="LogPlot — Fast Desktop Car Log Viewer by Ghostwerks">
   <meta property="og:description" content="Opens Simos.app, PhantomLOG, and Simos Tools CSVs in seconds. Pull detection, flags, Analyze, Compare, road dyno, heatmaps, and MCP.">
   <meta property="og:type" content="website">
@@ -47,7 +47,7 @@
       <img src="../img/logplot_icon.png" alt="LogPlot icon" style="width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 16px;">
       <div class="eyebrow">
         <span class="dot warm"></span>
-        <span>Free · Linux x86-64 AppImage · Works with any Simos CSV</span>
+        <span>Free · Windows &amp; Linux (64-bit) · Works with any Simos CSV</span>
       </div>
       <h1 class="display">Open your logs in a second. Spot what matters fast.</h1>
       <p class="hero-sub">
@@ -56,7 +56,7 @@
         comparison, road dyno, heatmaps, and an optional MCP connector for AI assistants.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-warm" href="https://github.com/NotActuallyBlue/LogPlot/releases/latest" target="_blank" rel="noopener">Download Latest AppImage (Free)</a>
+        <a class="btn btn-warm" href="https://github.com/NotActuallyBlue/LogPlot/releases/latest" target="_blank" rel="noopener">Download LogPlot (Free)</a>
         <a class="btn btn-ghost" href="https://github.com/NotActuallyBlue/LogPlot" target="_blank" rel="noopener">View Docs on GitHub</a>
       </div>
 
@@ -187,27 +187,31 @@
       <div class="wrap">
         <div class="two-col">
           <div class="panel">
-            <h3 class="display">Install (Linux x86-64)</h3>
-            <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;">
-              Ubuntu 22.04, Mint 21, or newer. Download <code>LogPlot-x86_64.AppImage</code> from
-              <a class="link" href="https://github.com/NotActuallyBlue/LogPlot/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>:
+            <h3 class="display">Install (Windows &amp; Linux)</h3>
+            <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 10px;">
+              <strong>Windows (64-bit):</strong> Download <code>LogPlot-windows-x64.zip</code> from
+              <a class="link" href="https://github.com/NotActuallyBlue/LogPlot/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>,
+              unzip it, and run <code>LogPlot.exe</code>. If Windows warns about an unknown publisher, click <em>More info</em> → <em>Run anyway</em>.
+            </p>
+            <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 10px;">
+              <strong>Linux (x86-64):</strong> Ubuntu 22.04, Mint 21, or newer. Download <code>LogPlot-x86_64.AppImage</code>:
             </p>
             <pre>chmod +x LogPlot-x86_64.AppImage
 ./LogPlot-x86_64.AppImage</pre>
             <p style="color: var(--dim); font-size: 0.85rem; margin-top: 12px;">
-              Or pass a CSV path directly. Windows and macOS are not supported yet.
+              You can also pass a CSV path directly on either platform. macOS is not supported yet.
             </p>
           </div>
 
           <div class="panel">
             <h3 class="display">AI connector (optional MCP)</h3>
             <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;">
-              Runs an MCP server over stdio with <code>show_in_viewer</code> so an AI assistant can highlight the exact pull and channels on your screen:
+              Runs an MCP server over stdio with <code>show_in_viewer</code> so an AI assistant can highlight the exact pull and channels on your screen (use <code>LogPlot.exe --mcp</code> on Windows or the AppImage on Linux):
             </p>
             <pre>claude mcp add logplot -- \
   /path/to/LogPlot-x86_64.AppImage --mcp</pre>
             <p style="color: var(--dim); font-size: 0.85rem; margin-top: 12px;">
-              Set <code>LOGPLOT_DIR</code> to point at your logs folder. Full Gemini CLI snippet in the
+              Set <code>LOGPLOT_DIR</code> to point at your logs folder. Full Windows &amp; Gemini CLI snippets in the
               <a class="link" href="https://github.com/NotActuallyBlue/LogPlot" target="_blank" rel="noopener">LogPlot README</a>.
             </p>
           </div>
