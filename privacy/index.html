@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Ghostwerks</title>
+  <meta name="description" content="How Phantom and PhantomLOG handle privacy and optional problem reports: no accounts, no tracking, no advertising, and no usage statistics.">
+  <meta property="og:title" content="Privacy — Ghostwerks">
+  <meta property="og:description" content="Phantom and PhantomLOG don't track you. Problem reports are opt-in and transparent.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=7">
+  <style>
+    .privacy-wrap { max-width: 760px; margin: 0 auto; }
+    .privacy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 34px;
+      display: grid;
+      gap: 20px;
+    }
+    .privacy-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+    .privacy-card p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .privacy-lead {
+      color: var(--text) !important;
+      font-size: 1.08rem !important;
+      font-weight: 500;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .privacy-foot {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .privacy-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks">
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../phantom/">Phantom</a>
+        <a href="../phantomlog/">PhantomLOG</a>
+        <a href="../logplot/">LogPlot</a>
+        <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <a class="nav-cta" href="../phantom/#order">Order Phantom · $159</a>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="../">Overview</a>
+      <a href="../phantom/">Phantom</a>
+      <a href="../phantomlog/">PhantomLOG</a>
+      <a href="../logplot/">LogPlot</a>
+      <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" style="padding-bottom: 36px;">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span>Privacy · Phantom &amp; PhantomLOG</span>
+      </div>
+      <h1 class="display">Plain-English Privacy.</h1>
+      <p class="hero-sub">
+        No accounts, no tracking, and no surprises—just what Phantom and PhantomLOG actually do.
+      </p>
+    </div>
+
+    <div class="wrap" style="padding-bottom: 84px;">
+      <div class="privacy-wrap">
+        <article class="privacy-card">
+          <p class="privacy-lead">
+            Phantom and PhantomLOG don’t track you. There is no account, no advertising, and no usage statistics.
+          </p>
+
+          <p>
+            <strong>Problem reports are your choice.</strong> When PhantomLOG or Phantom crashes, a Phantom update doesn’t take,
+            or a flash is cut off, PhantomLOG asks if you want to send a report to Ghostwerks. You can read the whole report before
+            you send it. If you pick Always send, it goes without asking. If you pick Never, nothing is sent. You can change this
+            any time in Settings.
+          </p>
+
+          <p>
+            <strong>What a report says:</strong> what went wrong and where in our software, the PhantomLOG and Phantom versions,
+            the ECU and DSG part numbers and software versions, your phone’s model, and its Android version.
+          </p>
+
+          <p>
+            It also has a log of what PhantomLOG and Phantom were doing around the problem, like connecting, starting a recording,
+            or updating, and when. We take out Bluetooth addresses, file names, and anything that looks like a VIN. You can read
+            the log before you send it.
+          </p>
+
+          <p>
+            <strong>What it never has:</strong> your name, VIN, Phantom serial number, location, or the drives and pulls you record.
+          </p>
+
+          <p>
+            <strong>Where it goes:</strong> through a small service on Cloudflare to a private Ghostwerks channel on Discord. Like any
+            website, the service sees your internet address while it receives the report. We use it only to limit how many reports
+            come in, and we don’t save it or pass it on.
+          </p>
+
+          <p>
+            <strong>How long we keep it:</strong> until the problem is fixed, and no longer than a year. Reports have no name on them,
+            so we can’t look up which ones are yours.
+          </p>
+
+          <p>
+            PhantomLOG also checks GitHub once a day for a new version. Nothing about you or your car is sent with that.
+          </p>
+
+          <p class="privacy-foot">
+            Questions? Open a support ticket on our <a class="link" href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <img src="../img/ghostwerks_lockup_dark_bg.png" alt="Ghostwerks" style="height: 24px;">
+        <div class="foot-links">
+          <a href="../">Overview</a>
+          <a href="../phantom/">Phantom</a>
+          <a href="../phantomlog/">PhantomLOG</a>
+          <a href="../logplot/">LogPlot</a>
+          <a href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Discord</a>
+          <a href="https://github.com/NotActuallyBlue/Phantom" target="_blank" rel="noopener">GitHub</a>
+          <a href="./" class="active">Privacy</a>
+        </div>
+      </div>
+      <div class="legal">
+        <p>
+          Volkswagen, Audi, Golf, GTI, Android, and Bluetooth belong to their owners. Ghostwerks isn’t affiliated with or endorsed by them.
+        </p>
+        <p>Phantom, PhantomLOG, and LogPlot are all rights reserved. Ghostwerks.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
