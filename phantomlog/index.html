@@ -73,7 +73,7 @@
           <div class="phone-steps-head">
             <div class="section-label" style="margin-bottom:0;">Inside PhantomLOG</div>
             <div style="display:inline-flex;align-items:center;gap:6px;">
-              <span class="stage-counter" data-stage-counter style="margin-right:4px;">1 / 4</span>
+              <span class="stage-counter" data-stage-counter style="margin-right:4px;">1 / 5</span>
               <button class="stage-btn" type="button" data-prev aria-label="Previous screen">‹</button>
               <button class="stage-btn" type="button" data-toggle aria-label="Pause slideshow">❚❚</button>
               <button class="stage-btn" type="button" data-next aria-label="Next screen">›</button>
@@ -82,7 +82,7 @@
 
           <button class="phone-step" type="button" role="tab" aria-selected="true" data-slide data-src="../img/app/hub.webp" data-alt="PhantomLOG Car Hub screen">
             <div class="phone-step-title"><span>Car Hub</span><span class="phone-step-num">01</span></div>
-            <p>Connects automatically on Android 12+, shows live ECU &amp; DSG status, recent logs, last-drive pull metrics, and one-tap Record.</p>
+            <p>Connects automatically on Android 12+, shows live ECU &amp; DSG status, recent logs, one-tap handoff to Simos.app or Simos Tools, and Record.</p>
           </button>
 
           <button class="phone-step" type="button" role="tab" aria-selected="false" data-slide data-src="../img/app/pull.webp" data-alt="PhantomLOG Pull Summary card">
@@ -95,9 +95,14 @@
             <p>Reads active, stored, and pending fault codes across both engine and transmission modules and clears them cleanly with the engine off.</p>
           </button>
 
-          <button class="phone-step" type="button" role="tab" aria-selected="false" data-slide data-src="../img/app/custom.webp" data-alt="PhantomLOG Custom Theme Builder screen">
-            <div class="phone-step-title"><span>Custom Theme &amp; Photo Builder</span><span class="phone-step-num">04</span></div>
-            <p>Pick your own colors, preview your layout live, and send a background photo straight to Phantom’s screen over Bluetooth.</p>
+          <button class="phone-step" type="button" role="tab" aria-selected="false" data-slide data-src="../img/app/layout.webp" data-alt="PhantomLOG Custom Layout and Phantom setup screen">
+            <div class="phone-step-title"><span>Custom Layouts &amp; Startup</span><span class="phone-step-num">04</span></div>
+            <p>Drag and resize up to 6 gauges on a custom grid, upload your own full-screen startup image, and tune brightness and driving options live.</p>
+          </button>
+
+          <button class="phone-step" type="button" role="tab" aria-selected="false" data-slide data-src="../img/app/custom.webp?v=2" data-alt="PhantomLOG Per-Element Custom Theme Builder screen">
+            <div class="phone-step-title"><span>Per-Element Theme &amp; Photo Builder</span><span class="phone-step-num">05</span></div>
+            <p>Color every part of Phantom independently—shift lights, needles, bars, numbers, warnings, and menus—plus upload a background photo over Bluetooth.</p>
           </button>
         </div>
       </div>
@@ -133,8 +138,8 @@
             <p>Reads active, stored, and pending fault codes for both your ECU and DSG, and clears them cleanly with the engine off.</p>
           </div>
           <div class="feature">
-            <h3>Themes, photos &amp; updates</h3>
-            <p>Customize Phantom’s themes, background photo, layouts, and limits—and receive automatic app and Bluetooth firmware updates without a laptop.</p>
+            <h3>Layouts, themes &amp; startup screen</h3>
+            <p>Drag and resize custom gauge layouts, color every screen element independently, and upload custom background or startup images over Bluetooth—plus automatic app and firmware updates.</p>
           </div>
         </div>
       </div>
@@ -157,7 +162,8 @@
             <h3 class="display">Important notes</h3>
             <ul class="clean-list">
               <li><strong>Logging &amp; diagnostics only:</strong> PhantomLOG never tunes or flashes your vehicle.</li>
-              <li><strong>Single Bluetooth host:</strong> Close PhantomLOG before connecting Simos.app for logging or flashing.</li>
+              <li><strong>One-tap app handoff:</strong> Launch Simos.app or Simos Tools straight from the Car tab—PhantomLOG releases Bluetooth automatically and reconnects when you return.</li>
+              <li><strong>Firmware updates:</strong> Only install Phantom firmware updates through PhantomLOG; ignore any firmware version prompt shown by Simos Tools.</li>
               <li><strong>Desktop analysis:</strong> Open your exported CSVs in <a class="link" href="../logplot/">LogPlot</a> for multi-pull comparison tables, heatmaps, and custom math channels.</li>
               <li><strong>Support:</strong> Get direct help in the <a class="link" href="https://discord.gg/29geAu5vHn" target="_blank" rel="noopener">Ghostwerks Discord</a>.</li>
             </ul>
@@ -184,8 +190,8 @@
           Volkswagen, Audi, Golf, GTI, Android, and Bluetooth belong to their owners. Ghostwerks isn’t affiliated with or endorsed by them.
         </p>
         <p>
-          Simos.app is a separate product by its own developer; PhantomLOG writes compatible log files and is not made, sponsored,
-          endorsed, or supported by that developer.
+          Simos.app and Simos Tools are separate products by their own developers; PhantomLOG writes compatible log files and is not made,
+          sponsored, endorsed, or supported by those developers.
         </p>
         <p>PhantomLOG is all rights reserved. Ghostwerks.</p>
       </div>

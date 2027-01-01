@@ -132,9 +132,10 @@
           <div class="section-label">Make it yours</div>
           <h2 class="display">Match your interior, not a generic gauge pod.</h2>
           <p>
-            Twelve built-in themes—seven night led by the signature Ghostwerks palette, five day with automatic switching—mixed freely with
-            four layouts, four needle styles, four dial scales, seven number fonts, and open, lined, or card grounds. Or build your own custom
-            color and photo theme in <a class="link" href="../phantomlog/">PhantomLOG</a>.
+            Twelve built-in themes—seven night led by the signature Ghostwerks palette, five day with automatic switching—paired with four
+            built-in layouts, a drag-and-drop custom layout builder, on-screen gauge renaming, four needle styles, four dial scales, and seven
+            number fonts. Go even further in <a class="link" href="../phantomlog/">PhantomLOG</a> with per-element color control, background
+            photos, and a custom startup screen.
           </p>
         </div>
 
@@ -237,19 +238,19 @@
           </div>
           <div class="feature">
             <h3>Pull-ready telemetry</h3>
-            <p>Shift lights, boost target indicator, cold-oil redline protection, and a post-pull summary card showing road-dyno whp, peak boost, knock, and IAT rise.</p>
+            <p>Shift lights, boost target indicator, cold-oil redline protection, and a post-pull summary card that surfaces right after a pull (and again when you stop) with whp, peak boost, knock, and IAT rise.</p>
           </div>
           <div class="feature">
             <h3>Drive-safe touch lock &amp; Ghost Mode</h3>
             <p>Touch input locks automatically while moving (keeping Record and Stop active). Ghost Mode keeps the display dark until a warning, high rpm, or a tap wakes it.</p>
           </div>
           <div class="feature">
-            <h3>Simos.app pass-through &amp; flash status</h3>
-            <p>Compatible with Simos.app for logging and flashing, switching automatically to a live flash-status screen while a tune writes.</p>
+            <h3>Simos.app &amp; Simos Tools pass-through</h3>
+            <p>Log or flash through Phantom with Simos.app or Simos Tools—with one-tap handoff from PhantomLOG and a live flash-status screen while a tune writes.</p>
           </div>
           <div class="feature">
             <h3>Flexible session logging</h3>
-            <p>Start and stop <a class="link" href="../phantomlog/">PhantomLOG</a> from the touchscreen—or set it to connect and log pulls or every drive automatically—and review peak drive values at shutdown.</p>
+            <p>Start and stop <a class="link" href="../phantomlog/">PhantomLOG</a> from the touchscreen—or set it to connect and log pulls or every drive automatically—with drive peaks shown as soon as the engine stops.</p>
           </div>
         </div>
 
@@ -314,9 +315,9 @@
               <span class="stage-counter" data-stage-counter>1 / 3</span>
             </div>
             <div class="theme-pills" role="tablist" aria-label="On-the-road screens">
-              <button class="theme-pill" type="button" role="tab" aria-selected="true" data-slide data-src="../img/screens/pull-card.webp" data-title="Post-Pull Summary Card" data-badge="After a pull" data-dot="#CF8A5C" data-caption="Pop-up recap right after a pull: road-dyno whp, peak boost, worst knock cylinder, IAT rise, and flags.">Post-Pull Card</button>
-              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/screens/drive-summary.webp" data-title="Drive Peaks on Shutdown" data-badge="Car off" data-dot="#8CA4C8" data-caption="Automatically summarizes your drive’s peak values when you switch off, before entering low-power sleep.">Drive Summary</button>
-              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/screens/flashing.webp" data-title="Live Simos.app Flash Status" data-badge="Flashing" data-dot="#FFC83D" data-caption="Switches automatically to a live stage-by-stage progress view whenever Simos.app flashes your ECU or DSG.">Flash Status</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="true" data-slide data-src="../img/screens/pull-card.webp" data-title="Post-Pull Summary Card" data-badge="After a pull" data-dot="#CF8A5C" data-caption="Surfaces seconds after a pull (and again when stopped): road-dyno whp, peak boost, worst knock cylinder, IAT rise, and flags.">Post-Pull Card</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/screens/drive-summary.webp" data-title="Drive Peaks on Engine Stop" data-badge="Engine off" data-dot="#8CA4C8" data-caption="Automatically summarizes your drive’s peak values as soon as the engine stops, before entering low-power sleep.">Drive Summary</button>
+              <button class="theme-pill" type="button" role="tab" aria-selected="false" data-slide data-src="../img/screens/flashing.webp" data-title="Live Flash Status" data-badge="Flashing" data-dot="#FFC83D" data-caption="Switches automatically to a live stage-by-stage progress view whenever Simos.app or Simos Tools flashes your ECU or DSG.">Flash Status</button>
             </div>
           </div>
         </div>
@@ -342,10 +343,10 @@
 
             <h3 class="display" style="margin-top: 28px;">Important notes</h3>
             <ul class="clean-list">
-              <li><strong>Flashing precautions:</strong> Connect a battery charger, keep ignition ON (engine OFF), and leave the unit undisturbed until flashing completes. Flashing is at your own risk.</li>
-              <li><strong>Single Bluetooth host:</strong> Close PhantomLOG before connecting Simos.app.</li>
-              <li><strong>Bluetooth pairing:</strong> No PIN required; the unit accepts new connections briefly after startup or a screen tap.</li>
-              <li><strong>Automatic sleep:</strong> Enters low-power sleep a few minutes after vehicle shutdown.</li>
+              <li><strong>Flashing precautions:</strong> Simos.app and Simos Tools handle flashing while Phantom provides the OBD connection. Connect a battery charger, keep ignition ON (engine OFF), and leave the unit undisturbed until flashing completes. Flashing is at your own risk.</li>
+              <li><strong>Firmware updates (PhantomLOG only):</strong> Simos Tools may display a firmware update notice (v1.09) intended for a different adapter—tap OK to dismiss it. Only update Phantom firmware through PhantomLOG; never install firmware made for another dongle.</li>
+              <li><strong>Switching apps:</strong> Only one Bluetooth host connects at a time. Use the one-tap Simos.app / Simos Tools handoff on PhantomLOG’s Car tab (or the Settings toggle when connecting from another phone or PC).</li>
+              <li><strong>Bluetooth pairing &amp; sleep:</strong> No PIN required; accepts connections briefly after startup or a screen tap, and enters low-power sleep a few minutes after vehicle shutdown.</li>
               <li><strong>Safety:</strong> Configure while parked, mount clear of sightlines, airbags, and pedals, and always rely on factory warning indicators first.</li>
             </ul>
           </div>
@@ -362,7 +363,7 @@
             <h3 class="display" style="margin-top: 28px;">Warranty &amp; policy</h3>
             <ul class="clean-list">
               <li><strong>Enclosure integrity:</strong> Do not open or rewire the unit; electrical damage from modification is not covered.</li>
-              <li><strong>Support &amp; replacement:</strong> All sales are final. If you experience a hardware issue, open a support ticket in Discord—we will repair or replace your unit.</li>
+              <li><strong>Support &amp; replacement:</strong> All sales are final. If you experience a hardware issue or need help with Phantom or PhantomLOG, open a ticket in Discord—we will repair or replace your unit. For Simos.app, Simos Tools, or tuning support, use those apps’ own support channels.</li>
               <li><strong>Emissions compliance:</strong> Modifying emissions equipment or software may be illegal for road use in your jurisdiction. Compliance with local law is your responsibility.</li>
             </ul>
           </div>
@@ -431,8 +432,8 @@
           Phantom isn’t affiliated with or endorsed by them.
         </p>
         <p>
-          Simos.app is a separate product by its own developer; Phantom works alongside it and is not made, sponsored,
-          endorsed, or supported by that developer.
+          Simos.app and Simos Tools are separate products by their own developers. They do not make, sponsor, endorse, or support Phantom,
+          and Ghostwerks does not endorse or support them.
         </p>
         <p>Phantom and PhantomLOG are all rights reserved. Ghostwerks.</p>
       </div>
