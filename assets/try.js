@@ -1183,7 +1183,7 @@
             <button class="pl-switch ${state.autoConnect ? "is-on" : ""}" data-act="toggle" data-key="autoConnect"></button>
           </div>
           <div class="pl-tile" style="cursor:default;">
-            <div><div class="pl-tile-title">Release for another device</div><div class="pl-tile-sub">Disconnects until you tap Connect</div></div>
+            <div><div class="pl-tile-title">Release for another app</div><div class="pl-tile-sub">Disconnects until you tap Connect</div></div>
             <button class="pl-switch ${state.passthrough ? "is-on" : ""}" data-act="toggle-release"></button>
           </div>
         </div>
